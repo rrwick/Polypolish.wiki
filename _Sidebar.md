@@ -1,0 +1,6 @@
+* [[Home]]
+* [[Software requirements]]
+* [[Installation]]
+* [[How to run Polypolish]]
+* [[How Polypolish works]]
+* [[FAQ and miscellaneous tips]]
