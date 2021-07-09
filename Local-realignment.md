@@ -7,10 +7,11 @@ For example, consider these alignments, where there is a 4-bp deletion in the re
    read 3:                     GCGACTACG----TGCGTGTGCGA
    read 2:               TACTGTGCGACTACG----TGCGT
    read 1:           CTTTTACTGTGCGACTACGT
+           ——————————————————————————————————————————————————————————————
 reference: AATTCGTGGACTTTTACTGTGCGACTACGACCATGCGTGTGCGAGGAACCTTAGACTGTCAG
 ```
 
-Reads 1 and 5 didn't quite nail the alignment, because due to the scoring scheme used by the aligner, a 1-bp mismatch was preferable to a 4-bp deletion. When looking at just read 1 or just read 5, their alignment looks good. It's only when looking at _all_ read alignments together that it becomes clear that better alignments exist.
+Reads 1 and 5 didn't get the alignment quite right, because due to the scoring scheme, a 1-bp mismatch was preferable to a 4-bp deletion. When looking at just read 1 or just read 5, their alignment looks good. It's only when looking at _all_ read alignments together that it becomes clear that there'd a 4-bp deletion and reads 1 and 5 could be aligned better.
 
 Local realignment is the process by which read alignments are adjusted by taking each other into account. In our example, this should yield the follow alignments, where reads 1 and 5 are in agreement with the rest:
 ```
@@ -19,6 +20,7 @@ Local realignment is the process by which read alignments are adjusted by taking
    read 3:                     GCGACTACG----TGCGTGTGCGA
    read 2:               TACTGTGCGACTACG----TGCGT
    read 1:           CTTTTACTGTGCGACTACG----T
+           ——————————————————————————————————————————————————————————————
 reference: AATTCGTGGACTTTTACTGTGCGACTACGACCATGCGTGTGCGAGGAACCTTAGACTGTCAG
 ```
 
