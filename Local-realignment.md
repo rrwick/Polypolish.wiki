@@ -26,7 +26,7 @@ Local realignment is the process by which read alignments are adjusted by taking
 reference: AATTCGTGGACTTTTACTGTGCGACTACGACCATGCGTGTGCGAGGAACCTTAGACTGTCAG
 ```
 
-The term 'local' in 'local realignment' is a bit confusing. Usually in the context of alignment, 'local' means non-global (e.g. Smith-Waterman vs Needleman-Wunsch), but that's not the case here. Instead, 'local' refers to the fact that the realignment only aims to make small changes to a read's alignment in the same vicinity of the reference (locally). E.g. a local realignment won't move a read to a completely different place on the reference, it can only change the alignment at the place it's already aligned.
+The term 'local' in 'local realignment' might be a bit confusing. Usually in the context of alignment, 'local' means not 'global' (e.g. Smith-Waterman vs Needleman-Wunsch). But in 'local realignment', 'local' refers to the fact that the realignment only aims to make small changes to each read's alignment in the same vicinity of the reference (locally). E.g. local realignment won't move a read to a completely different place on the reference, it can only change the alignment at the place it's already aligned.
 
 You can read more about local realignment at these sites:
 * https://genomebiology.biomedcentral.com/articles/10.1186/gb-2010-11-10-r99
@@ -34,8 +34,10 @@ You can read more about local realignment at these sites:
 * http://resources.qiagenbioinformatics.com/manuals/clcgenomicsworkbench/700/index.php?manual=Local_realignment.html
 
 
-## Local realignment before Polypolish
+## Local realignment before Polypolish?
 
 Since Polypolish uses the read pileup to call variants, including indels, local realignment could be beneficial. So if you can locally realign your alignments prior to giving those alignments to Polypolish, you should do so!
 
-However...
+However, I have found it to be very difficult in practice. [GATK v3 could do local realignment](https://github.com/broadinstitute/gatk-docs/blob/master/gatk3-tutorials/(howto)_Perform_local_realignment_around_indels.md), but [this was removed from GATK in v4](https://github.com/broadinstitute/gatk-docs/blob/master/blog-2012-to-2019/2016-06-21-Changing_workflows_around_calling_SNPs_and_indels.md). Even if you're willing to use an old version of GATK, there are a lot of roadblocks along the way - it's not an easy process! CLC Genomics Workbench [seems to have a tool for local realignment](http://resources.qiagenbioinformatics.com/manuals/clcgenomicsworkbench/700/index.php?manual=Local_realignment.html), but it isn't open source so I haven't been able to try it. And some other tools like [glia](https://github.com/ekg/glia) only realign around variants specified in a VCF - not the entire set of alignments. Samtools/Bcftools seem to dodge the local realignment entirely, instead relying on their [BAQ system](http://samtools.sourceforge.net/mpileup.shtml) to address the problem in a different way.
+
+Since I can't find a good way to do it, I don't use local realignment before running Polypolish. But if there is a method that I've missed, I would love to hear about it! So if you know of one, please send me an email 😄
