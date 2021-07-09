@@ -42,3 +42,47 @@ bwa index draft.fasta
 bwa mem -t 16 -a draft.fasta reads.fastq.gz > alignments.sam
 polypolish -a draft.fasta -1 alignments.sam > polished.fasta
 ```
+
+
+## Help text
+
+If you run `polypolish --help`, you will see this:
+```
+usage: polypolish -a ASSEMBLY -1 SAM1 [-2 SAM2] [-m MAX_ERRORS] [-d MIN_DEPTH] [-f MIN_FRACTION]
+                  [--debug DEBUG] [-h] [--version]
+
+  _____        _                       _  _       _     
+ |  __ \      | |                     | |(_)     | |    
+ | |__) |___  | | _   _  _ __    ___  | | _  ___ | |__  
+ |  ___// _ \ | || | | || '_ \  / _ \ | || |/ __|| '_ \ 
+ | |   | (_) || || |_| || |_) || (_) || || |\__ \| | | |
+ |_|    \___/ |_| \__, || .__/  \___/ |_||_||___/|_| |_|
+                   __/ || |                             
+                  |___/ |_|                             
+
+Polypolish: a tool for polishing a long-read assembly - repeats included
+
+Required arguments:
+  -a ASSEMBLY, --assembly ASSEMBLY
+                                 Assembly to polish (FASTA format)
+  -1 SAM1, --sam1 SAM1           Input short read alignments, unpaired or first in pair (SAM
+                                 format)
+  -2 SAM2, --sam2 SAM2           Input short read alignments, second in pair (SAM format)
+
+Settings:
+  -m MAX_ERRORS, --max_errors MAX_ERRORS
+                                 Ignore alignments with more than this number of mismatches and
+                                 indels (default: 10)
+  -d MIN_DEPTH, --min_depth MIN_DEPTH
+                                 A base must occur at least this many times in the pileup to be
+                                 considered valid (default: 5)
+  -f MIN_FRACTION, --min_fraction MIN_FRACTION
+                                 A base must make up at least this fraction of the pileup to be
+                                 considered valid (default: 0.5)
+  --debug DEBUG                  Optional file in which to store per-base information for
+                                 debugging purposes
+
+Help:
+  -h, --help                     Show this help message and exit
+  --version                      Show program's version number and exit
+```
