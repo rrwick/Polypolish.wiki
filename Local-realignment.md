@@ -1,6 +1,6 @@
 ## What is local realignment?
 
-Most read alignment strategies align each read independently. I.e. a read's alignment doesn't depend on other reads in the read set. However, there can often be multiple ways of aligning reads around indels, and some alignments will make the 'wrong' choice. This is especially true around the ends of reads.
+Most read alignment strategies align each read independently. I.e. a read's alignment doesn't depend on other reads in the read set. However, there can often be multiple ways of aligning reads around indels, and some alignments will make the 'wrong' choice. This is especially common when an indel is near the ends of a read.
 
 For example, consider these alignments, where there is a 4-bp deletion in the reads relative to the reference:
 ```
