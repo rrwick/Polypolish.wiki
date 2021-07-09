@@ -28,7 +28,7 @@ Important things to note here:
 * The `-a` option is key! This makes BWA align each read to _all_ possible locations, not just the best location. Polypolish needs this to polish repeat sequences.
 * You have to align the two read files separately. I.e. don't align both read files with a single `bwa mem` command. This is because BWA's `-a` option doesn't work with paired-end alignment.
 
-Then give the alignments and the draft genome to Polypolish:
+Then give the alignments and the draft genome to Polypolish. It will output information to stderr and the polished assembly to stdout, so redirect its output to a file:
 ```bash
 polypolish -a draft.fasta -1 alignments_1.sam -2 alignments_2.sam > polished.fasta
 ```
@@ -60,13 +60,13 @@ usage: polypolish -a ASSEMBLY -1 SAM1 [-2 SAM2] [-m MAX_ERRORS] [-d MIN_DEPTH] [
                    __/ || |                             
                   |___/ |_|                             
 
-Polypolish: a tool for polishing a long-read assembly - repeats included
+Polypolish: a tool for polishing a long-read assembly with short reads
 
-Required arguments:
+Inputs:
   -a ASSEMBLY, --assembly ASSEMBLY
-                                 Assembly to polish (FASTA format)
+                                 Assembly to polish (FASTA format, required)
   -1 SAM1, --sam1 SAM1           Input short read alignments, unpaired or first in pair (SAM
-                                 format)
+                                 format, required)
   -2 SAM2, --sam2 SAM2           Input short read alignments, second in pair (SAM format)
 
 Settings:
