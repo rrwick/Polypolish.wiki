@@ -1,3 +1,5 @@
+## What is local realignment?
+
 Most read alignment strategies align each read independently. I.e. a read's alignment doesn't depend on other reads in the read set. However, there can often be multiple ways of aligning reads around indels, and some alignments will make the 'wrong' choice. This is especially true around the ends of reads.
 
 For example, consider these alignments, where there is a 4-bp deletion in the reads relative to the reference:
@@ -23,6 +25,8 @@ Local realignment is the process by which read alignments are adjusted by taking
            ——————————————————————————————————————————————————————————————
 reference: AATTCGTGGACTTTTACTGTGCGACTACGACCATGCGTGTGCGAGGAACCTTAGACTGTCAG
 ```
+
+The term 'local' in 'local realignment' is a bit confusing. Usually in the context of alignment, 'local' means non-global (e.g. Smith-Waterman vs Needleman-Wunsch), but that's not the case here. Instead, 'local' refers to the fact that the realignment only aims to make small changes to a read's alignment in the same vicinity of the reference (locally). E.g. a local realignment won't move a read to a completely different place on the reference, it can only change the alignment at the place it's already aligned.
 
 You can read more about local realignment at these sites:
 * https://genomebiology.biomedcentral.com/articles/10.1186/gb-2010-11-10-r99
