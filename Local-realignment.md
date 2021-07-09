@@ -1,0 +1,25 @@
+## Local realignment before running Polypolish
+
+Most read alignment strategies align each read independently. I.e. a read's alignment doesn't depend on other reads in the read set. However, there can often be multiple ways of aligning reads around indels, and some alignments will make the 'wrong' choice. This is especially true around the ends of reads.
+
+For example, consider these alignments, where there is a 4-bp deletion in the reads relative to the reference:
+```
+   read 5:                                 GTGCGTGTGCGAGGAACCTT
+   read 4:                          TACG----TGCGTGTGCGAGGAAC
+   read 3:                     GCGACTACG----TGCGTGTGCGA
+   read 2:               TACTGTGCGACTACG----TGCGT
+   read 1:           CTTTTACTGTGCGACTACGT
+reference: AATTCGTGGACTTTTACTGTGCGACTACGACCATGCGTGTGCGAGGAACCTTAGACTGTCAG
+```
+
+Reads 1 and 5 didn't quite nail the alignment, because due to the scoring scheme of the alignment, a 1-bp mismatch was preferable to a 4-bp deletion. When looking at just read 1 or just read 5, their alignment looks good. It's only when looking at _all_ read alignments together that it becomes clear that better alignments exist for reads 1 and 5.
+
+Local realignment is the process by which read alignments are adjusted by taking each other into account. In our example, this should yield the follow alignments, where reads 1 and 5 are in agreement with the rest:
+```
+   read 5:                             G----TGCGTGTGCGAGGAACCTT
+   read 4:                          TACG----TGCGTGTGCGAGGAAC
+   read 3:                     GCGACTACG----TGCGTGTGCGA
+   read 2:               TACTGTGCGACTACG----TGCGT
+   read 1:           CTTTTACTGTGCGACTACG----T
+reference: AATTCGTGGACTTTTACTGTGCGACTACGACCATGCGTGTGCGAGGAACCTTAGACTGTCAG
+```
