@@ -36,7 +36,7 @@ polypolish -a draft.fasta -1 alignments_1.sam -2 alignments_2.sam > polished.fas
 
 ## Using unpaired short reads
 
-Polypolish also works with unpaired reads. Just follow the same process as for paired-end reads, but exclude the second file.
+Polypolish also works with unpaired reads. Just follow the same process as for paired-end reads, but with only one read/alignment file:
 ```bash
 bwa index draft.fasta
 bwa mem -t 16 -a draft.fasta reads.fastq.gz > alignments.sam
