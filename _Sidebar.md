@@ -3,4 +3,5 @@
 * [[Installation]]
 * [[How to run Polypolish]]
 * [[How Polypolish works]]
+* [[Local realignment]]
 * [[FAQ and miscellaneous tips]]
