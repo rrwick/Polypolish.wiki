@@ -30,13 +30,14 @@ I've coloured the reads which align to multiple locations in red. Now we have re
 
 ## Building a pileup
 
-Polypolish now tallies up the bases at each position of the reference to generate a pileup like this:
+Polypolish now tallies up the read bases at each position of the draft to make a pileup like this:
 <p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/pileup.png" alt="pileup" width="60%"></p>
 
 Some things to note:
 * Each base of the draft usually corresponds to a single base from the reads. However, a deletion in the reads relative to the draft results in no base (shown as `-`) and an insertion in the reads relative to the draft results in multiple bases at one position (a squished `CT` in this example).
 * The shaded green area represents the depth at each position of the draft. It doesn't always correspond to the size of the pileup because of repeats. E.g. when a read aligns to two possible places, it adds 0.5 depth to each of those place.
 * The dotted red line represents the threshold depth. Polypolish sets this at each position as either 5 (adjustable with `--min_depth`) or half the depth (adjustable with `--min_fraction`), whichever is larger. Since this toy example has low read depth, the threshold is often set at 5. In a more realistic case of deeper reads, most locations in the draft will have a threshold set at half the depth.
+* You might notice that the pileup seems to be missing some bases which were in the alignment. E.g. a few reads aligned all the way to the end of the draft, but in the pileup there are two bases at the end with no reads. This is due to Polypolish's alignment trimming logic.
 
 
 ## Fixing errors
