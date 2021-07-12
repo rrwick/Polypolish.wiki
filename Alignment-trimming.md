@@ -1,0 +1,1 @@
+Alignment trimming for homopolymers
