@@ -1,43 +1,31 @@
 ## Toy example
 
 For this page, I'll use the following 100-bp reference genome (no errors) with a 20-bp two-copy repeat:
-```
-GACTGTTCAACGCGATCGCTGTATTCACCAAGGTTCTTCGGCCTTCTTTTTTTCTGCGCTATCTGTATTCACCAAGGTTCTTAACTCGTGTGGAGCTGCG
-                  ————————————————————                        ———————————————————— 
-                         repeat                                      repeat
-```
+<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/reference.png" alt="reference" width="50%"></p>
 
 Here is the draft genome which contains errors (that we aim to fix):
-```
-GACTGTTCAACGCGATCGCTGTATTCAGCAAGGTTCTTCGGCCTTCTTTTTTCTGCGCTATCTGTATTCACCAAGGTTCTTAACTACGTGTGGAGCTGCG
-```
+<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/draft.png" alt="draft" width="50%"></p>
 
 And here are the short reads (error free) which we will use to polish the draft genome:
-```
-TACTCTGCGC     CTGCGCTATC     TTCAACGCGA     TTCTTCGGCC     TATTCACCAA
-CTGTATTCAC     CTCTGCGCTA     CGGCCTTCAC     TCTGTATTCA     CACGTACTCT
-AGGTTCTTAA     CCAAGGTTCT     GTATTCACCA     GCTGTATTCA     TTCGGCCTTC
-GCTGTATTCA     CGATCGCTGT     CTTAACTCGT     GTTCTTCGGC     TCACCAAGGT
-TGGAGCTGCG     TTCTTAACTC     CTGTATTCAC     GGCCTTCACG     CGATCGCTGT
-ACGCGATCGC     GTGTGGAGCT     CTTCACGTAC     ATCTGTATTC     CCAAGGTTCT
-CGATCGCTGT     CACGTACTCT     GCGCTATCTG     GCCTTCACGT     TCTTAACTCG
-TAACTCGTGT     ACCAAGGTTC     ACCAAGGTTC     TCTGTATTCA     CGCTATCTGT
-ATTCACCAAG     TTCTTCGGCC     CAACGCGATC     ACCAAGGTTC     ACTGTTCAAC
-GCGATCGCTG     CTCTGCGCTA     TGGAGCTGCG     TCGTGTGGAG     TTAACTCGTG
-GACTGTTCAA     TCTTAACTCG     TGTATTCACC     CTTCACGTAC     GGTTCTTCGG
-CCTTCACGTA     TGGAGCTGCG     AACGCGATCG     TCACCAAGGT     CAAGGTTCTT
-CAAGGTTCTT     AGGTTCTTCG     CTGTATTCAC     CACCAAGGTT     GCTATCTGTA
-GCGATCGCTG     CGCGATCGCT     GCCTTCACGT     TATTCACCAA     CTGTATTCAC
-GATCGCTGTA     CGGCCTTCAC     ACCAAGGTTC     TCGGCCTTCA     TGGAGCTGCG
-TCGCTGTATT     ACCAAGGTTC     CTTCACGTAC     CACCAAGGTT     ACCAAGGTTC
-TTCTTAACTC     ACCAAGGTTC     GGTTCTTAAC     TTCGGCCTTC     CGCTATCTGT
-GCGATCGCTG     GTTCTTAACT     TACTCTGCGC     GCCTTCACGT     AAGGTTCTTA
-AGGTTCTTCG     TCGGCCTTCA     TTCACCAAGG     TCACCAAGGT     TTCACCAAGG
-GTTCAACGCG     TCTTAACTCG     CTCGTGTGGA     TTCTTCGGCC     ATCTGTATTC
-```
+<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/reads.png" alt="reads" width="35%"></p>
 
 
 ## Read alignment
+
+### One alignment per read (the wrong way)
+
+Aligning reads in the normal way involves putting each read in its single best position. If there are multiple equally good positions, then one is chosen at random. This strategy would result in alignments that look like this:
+<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/alignments_one.png" alt="read alignments (one per read)" width="50%"></p>
+
+This illustrates the problem with that alignment strategy: the error in the first copy of the repeat has caused in reads from that part of the genome to align to the second copy of the repeat. This has left no reads aligning over the error.
+
+### All alignments for each read (the right way)
+
+If we instead align each read to _all_ possible locations, we get alignments that look like this:
+<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/alignments_all.png" alt="read alignments (all per read)" width="50%"></p>
+
+I've coloured the reads which align to multiple locations in red. Now we have reads aligning over the error in the repeat, and this is the kind of alignment that Polypolish was built to take.
+
 
 
 ## Building a pileup
