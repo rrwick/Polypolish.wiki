@@ -1,11 +1,11 @@
 For this page, I'll use the following 100-bp reference genome (no errors) with a 20-bp two-copy repeat:
-<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/reference.png" alt="reference" width="60%"></p>
+<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/reference.png" alt="reference" width="70%"></p>
 
 Here is the draft genome which contains errors (that we aim to fix):
-<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/draft.png" alt="draft" width="60%"></p>
+<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/draft.png" alt="draft" width="70%"></p>
 
 And here are the short reads (non-paired, forward-strand-only and error free for this simple example) which we will use to polish the draft genome:
-<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/reads.png" alt="reads" width="40%"></p>
+<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/reads.png" alt="reads" width="45%"></p>
 
 
 
@@ -14,14 +14,14 @@ And here are the short reads (non-paired, forward-strand-only and error free for
 ### One alignment per read (the wrong way)
 
 Aligning reads in the normal way involves putting each read in its single best position. If there are multiple equally good positions, then one is chosen at random. This strategy would result in alignments that look like this:
-<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/alignments_one.png" alt="read alignments (one per read)" width="60%"></p>
+<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/alignments_one.png" alt="read alignments (one per read)" width="70%"></p>
 
 This illustrates the problem with that alignment strategy: the error in the first copy of the repeat has caused in reads from that part of the genome to align to the second copy of the repeat. This has left no reads aligning over the error.
 
 ### All alignments for each read (the right way)
 
 If we instead align each read to _all_ possible locations, we get alignments that look like this:
-<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/alignments_all.png" alt="read alignments (all per read)" width="60%"></p>
+<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/alignments_all.png" alt="read alignments (all per read)" width="70%"></p>
 
 I've coloured the reads which align to multiple locations in red. Now we have reads aligning over the error in the repeat, and this is the kind of alignment that Polypolish was built to take.
 
@@ -30,7 +30,7 @@ I've coloured the reads which align to multiple locations in red. Now we have re
 ## Building a pileup
 
 Polypolish now tallies up the read bases at each position of the draft to make a pileup like this:
-<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/pileup.png" alt="pileup" width="60%"></p>
+<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/pileup.png" alt="pileup" width="70%"></p>
 
 Some things to note:
 * Each base of the draft usually corresponds to a single base from the reads. However, a deletion in the reads relative to the draft results in no base (shown as `-`) and an insertion in the reads relative to the draft results in multiple bases at one position (a squished `CT` in this example).
@@ -48,7 +48,7 @@ At each position of the draft, a valid sequence is one which occurs more times t
 For positions with no valid read sequences (e.g. due to low read depth), Polypolish has no information with which to change things and will therefore make no changes. In our example, this has happened at a few positions, mostly at the start/end of the draft. For positions with multiple valid read sequences, then Polypolish will make no changes because it doesn't know which of the alternative read sequences to use. This hasn't occurred in our example here – it would be most common when the sequence has an inexact repeat (which the example sequence doesn't have).
 
 In our example, changes occur at three positions:
-<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/fixes.png" alt="fixes" width="60%"></p>
+<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/fixes.png" alt="fixes" width="70%"></p>
 
 These changes correspond to the three errors in the draft, so the resulting genome is error free!
 
