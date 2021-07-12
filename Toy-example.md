@@ -1,5 +1,3 @@
-## Toy example
-
 For this page, I'll use the following 100-bp reference genome (no errors) with a 20-bp two-copy repeat:
 <p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/reference.png" alt="reference" width="60%"></p>
 
