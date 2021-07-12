@@ -1,1 +1,21 @@
 <p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/logo.png" alt="Polypolish" width="70%"></p>
+
+
+## The problem
+
+While long-read sequencing technologies (like [Oxford Nanopore](https://nanoporetech.com/)) have gotten a lot better in recent years, long-read-only assemblies still suffer from some consensus sequence errors. Homopolymer-length errors are the most common type, e.g. `AAAAAAAA` becoming `AAAAAAA`. One can use short reads (like from an [Illumina](https://www.illumina.com/) platform) to correct errors in a long-read assembly, a process known as short-read polishing. There are a number of tools which can perform short-read polishing, including [HyPo](https://github.com/kensung-lab/hypo), [NextPolish](https://github.com/Nextomics/NextPolish), [ntEdit](https://github.com/bcgsc/ntEdit), [Pilon](https://github.com/broadinstitute/pilon), [POLCA](https://github.com/alekseyzimin/masurca) and [Racon](https://github.com/lbcb-sci/racon).
+
+However, repeat sequences can cause a problem. Almost all of those polishing tools rely on short-read alignments generated from tools like [BWA](https://github.com/lh3/bwa). When run with default settings, aligners put each read in a single best location (randomly chosen in the case of a tie). So if the assembly has an error in a repeat, reads may not align to it because they can get a better alignment in other instances of the repeat. For example, consider a genome with a two-copy exact repeat (I'll call them copy A and copy B), and the assembly of this genome has an error in copy A. When aligning short reads to the assembly, all reads which originated from the error-containing region of copy A will instead align to the corresponding region of copy B, because they can achieve a more accurate alignment there. This leaves no reads aligned over the error, and the polishing tools therefore have no information with which to fix the error.
+
+Long-read assemblies that have been polished with short reads can be very accurate, and their non-repeat sequences may in fact be perfect. But due to the scenario described above, errors often remain in repeat sequences. This frustratingly keeps truly error-free genome assemblies out of reach.
+
+
+## The solution
+
+
+## Some caveats
+
+
+## Where to begin?
+
+Check out the [[Software requirements]] and [[Installation]] pages to get Polypolish up and running. Then the [[How to run Polypolish]] page will show you how to use it. Don't worry – it's simple!
