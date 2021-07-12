@@ -2,7 +2,7 @@
 * [[Software requirements]]
 * [[Installation]]
 * [[How to run Polypolish]]
-* [[How Polypolish works]]
+* How Polypolish works
   * [[Toy example]]
   * [[Alignment trimming]]
 * [[Local realignment]]
