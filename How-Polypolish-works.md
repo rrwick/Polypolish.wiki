@@ -30,21 +30,28 @@ I've coloured the reads which align to multiple locations in red. Now we have re
 
 ## Building a pileup
 
-Polypolish now simply tallies up the bases at each position of the reference to generate a pileup like this:
-<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/pielup.png" alt="pileup" width="50%"></p>
+Polypolish now tallies up the bases at each position of the reference to generate a pileup like this:
+<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/pileup.png" alt="pileup" width="50%"></p>
 
-
-## Identifying valid alternatives
-
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+Some things to note:
+* Each base of the draft usually corresponds to a single base from the reads. However, a deletion in the reads relative to the draft results in no base (shown as `-`) and an insertion in the reads relative to the draft results in multiple bases at one position (a squished `CT` in this example).
+* The shaded green area represents the depth at each position of the draft. It doesn't always correspond to the size of the pileup because of repeats. E.g. when a read aligns to two possible places, it adds 0.5 depth to each of those place.
+* The dotted red line represents the threshold depth. This is either 5 or half the depth, whichever is larger. The threshold depth can be adjusted with Polypolish's `--min_depth` and `--min_fraction` options.
 
 
 ## Fixing errors
 
+At each position of the draft, a valid sequence is one which occurs more times than the threshold depth. This is usually a single base, but can be no bases (in the case of a deletion in the reads) or multiple bases (in the case of an insertion in the reads).
+
+<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/fixes.png" alt="fixes" width="50%"></p>
+
+
 Polypolish will change positions in the draft genome where both of the following are true:
-* there is one and only one valid read sequence
+* there is one and only one valid sequence
 * that read sequence differs from the assembly sequence
 
-For positions with no valid read sequences (e.g. due to low read depth), Polypolish has no information with which to change things and will therefore make no changes. For positions with multiple valid read sequences (most common in a repeat), then Polypolish will make no changes because it doesn't know which of the alternative read sequences to use.
+For positions with no valid read sequences (e.g. due to low read depth), Polypolish has no information with which to change things and will therefore make no changes. In our example, this has happened at a few positions, mostly at the start/end of the draft.
+
+For positions with multiple valid read sequences, then Polypolish will make no changes because it doesn't know which of the alternative read sequences to use. This hasn't occurred in our example here – it would be most common when the sequence has an inexact repeat (which the example sequence doesn't have).
 
 Since Polypolish only makes a change when that change is strongly indicated, it is unlikely to _introduce_ an error into the draft genome. So you can be reasonably sure that the output of Polypolish is no worse than the input. It is a 'do no harm' polishing strategy (a term I learned from [this paper](https://www.biorxiv.org/content/10.1101/2021.07.02.450803v1)).
