@@ -1,13 +1,13 @@
 ## Toy example
 
 For this page, I'll use the following 100-bp reference genome (no errors) with a 20-bp two-copy repeat:
-<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/reference.png" alt="reference" width="50%"></p>
+<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/reference.png" alt="reference" width="60%"></p>
 
 Here is the draft genome which contains errors (that we aim to fix):
-<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/draft.png" alt="draft" width="50%"></p>
+<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/draft.png" alt="draft" width="60%"></p>
 
 And here are the short reads (error free) which we will use to polish the draft genome:
-<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/reads.png" alt="reads" width="35%"></p>
+<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/reads.png" alt="reads" width="40%"></p>
 
 
 ## Read alignment
@@ -15,14 +15,14 @@ And here are the short reads (error free) which we will use to polish the draft 
 ### One alignment per read (the wrong way)
 
 Aligning reads in the normal way involves putting each read in its single best position. If there are multiple equally good positions, then one is chosen at random. This strategy would result in alignments that look like this:
-<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/alignments_one.png" alt="read alignments (one per read)" width="50%"></p>
+<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/alignments_one.png" alt="read alignments (one per read)" width="60%"></p>
 
 This illustrates the problem with that alignment strategy: the error in the first copy of the repeat has caused in reads from that part of the genome to align to the second copy of the repeat. This has left no reads aligning over the error.
 
 ### All alignments for each read (the right way)
 
 If we instead align each read to _all_ possible locations, we get alignments that look like this:
-<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/alignments_all.png" alt="read alignments (all per read)" width="50%"></p>
+<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/alignments_all.png" alt="read alignments (all per read)" width="60%"></p>
 
 I've coloured the reads which align to multiple locations in red. Now we have reads aligning over the error in the repeat, and this is the kind of alignment that Polypolish was built to take.
 
@@ -31,7 +31,7 @@ I've coloured the reads which align to multiple locations in red. Now we have re
 ## Building a pileup
 
 Polypolish now tallies up the bases at each position of the reference to generate a pileup like this:
-<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/pileup.png" alt="pileup" width="50%"></p>
+<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/pileup.png" alt="pileup" width="60%"></p>
 
 Some things to note:
 * Each base of the draft usually corresponds to a single base from the reads. However, a deletion in the reads relative to the draft results in no base (shown as `-`) and an insertion in the reads relative to the draft results in multiple bases at one position (a squished `CT` in this example).
@@ -43,7 +43,7 @@ Some things to note:
 
 At each position of the draft, a valid sequence is one which occurs more times than the threshold depth. This is usually a single base, but can be no bases (in the case of a deletion in the reads) or multiple bases (in the case of an insertion in the reads).
 
-<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/fixes.png" alt="fixes" width="50%"></p>
+<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/fixes.png" alt="fixes" width="60%"></p>
 
 
 Polypolish will change positions in the draft genome where both of the following are true:
