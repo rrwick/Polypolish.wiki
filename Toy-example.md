@@ -4,10 +4,8 @@ For this page, I'll use the following 100-bp reference genome (no errors) with a
 Here is the draft genome which contains errors (that we aim to fix):
 <p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/draft.png" alt="draft" width="60%"></p>
 
-And here are the short reads (error free) which we will use to polish the draft genome:
+And here are the short reads (non-paired, forward-strand-only and error free for this simple example) which we will use to polish the draft genome:
 <p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/reads.png" alt="reads" width="40%"></p>
-
-For this example, I've kept things simple by only generating non-paired forward-strand reads, but the logic applies to paired-end both-strand reads as well.
 
 
 
