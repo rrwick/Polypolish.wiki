@@ -30,8 +30,8 @@ I've coloured the reads which align to multiple locations in red. Now we have re
 
 ## Building a pileup
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-
+Polypolish now simply tallies up the bases at each position of the reference to generate a pileup like this:
+<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/pielup.png" alt="pileup" width="50%"></p>
 
 
 ## Identifying valid alternatives
