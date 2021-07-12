@@ -3,5 +3,6 @@
 * [[Installation]]
 * [[How to run Polypolish]]
 * [[How Polypolish works]]
+  * [[Toy example]]
 * [[Local realignment]]
 * [[FAQ and miscellaneous tips]]
