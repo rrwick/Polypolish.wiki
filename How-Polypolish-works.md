@@ -41,17 +41,15 @@ Some things to note:
 
 ## Fixing errors
 
-At each position of the draft, a valid sequence is one which occurs more times than the threshold depth. This is usually a single base, but can be no bases (in the case of a deletion in the reads) or multiple bases (in the case of an insertion in the reads).
-
-<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/fixes.png" alt="fixes" width="60%"></p>
-
-
-Polypolish will change positions in the draft genome where both of the following are true:
+At each position of the draft, a valid sequence is one which occurs more times than the threshold depth. Polypolish will change positions in the draft genome where both of the following are true:
 * there is one and only one valid sequence
 * that read sequence differs from the assembly sequence
 
-For positions with no valid read sequences (e.g. due to low read depth), Polypolish has no information with which to change things and will therefore make no changes. In our example, this has happened at a few positions, mostly at the start/end of the draft.
+For positions with no valid read sequences (e.g. due to low read depth), Polypolish has no information with which to change things and will therefore make no changes. In our example, this has happened at a few positions, mostly at the start/end of the draft. For positions with multiple valid read sequences, then Polypolish will make no changes because it doesn't know which of the alternative read sequences to use. This hasn't occurred in our example here – it would be most common when the sequence has an inexact repeat (which the example sequence doesn't have).
 
-For positions with multiple valid read sequences, then Polypolish will make no changes because it doesn't know which of the alternative read sequences to use. This hasn't occurred in our example here – it would be most common when the sequence has an inexact repeat (which the example sequence doesn't have).
+In our example, changes occur at three positions:
+<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/fixes.png" alt="fixes" width="60%"></p>
+
+These changes correspond to the three errors in the draft, so the resulting genome is error free!
 
 Since Polypolish only makes a change when that change is strongly indicated, it is unlikely to _introduce_ an error into the draft genome. So you can be reasonably sure that the output of Polypolish is no worse than the input. It is a 'do no harm' polishing strategy (a term I learned from [this paper](https://www.biorxiv.org/content/10.1101/2021.07.02.450803v1)).
