@@ -7,6 +7,9 @@ Here is the draft genome which contains errors (that we aim to fix):
 And here are the short reads (error free) which we will use to polish the draft genome:
 <p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/reads.png" alt="reads" width="40%"></p>
 
+For this example, I've kept things simple by only generating non-paired forward-strand reads, but the logic applies to paired-end both-strand reads as well.
+
+
 
 ## Read alignment
 
