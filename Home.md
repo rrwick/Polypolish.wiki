@@ -23,6 +23,10 @@ No polishing tool is perfect, Polypolish included. This means that you should ma
 
 Since different short-read polishers use difference algorithms, I have found that using a combination of tools can deliver more accurate assemblies than any one tool. Aside from Polypolish, my polishers are [HyPo](https://github.com/kensung-lab/hypo), [ntEdit](https://github.com/bcgsc/ntEdit), [Pilon](https://github.com/broadinstitute/pilon) and [POLCA](https://github.com/alekseyzimin/masurca) – try using them in combination with Polypolish. In particular, I've seen very nice results by polishing first with Polypolish, then with HyPo and finally with ntEdit.
 
+Polypolish can be greedy with RAM, often requiring more than 10 GB to run. If you have a particularly repeat-rich genome (e.g. _Shigella_) then even 50 GB of RAM or more may be needed. This is because aligning short reads to all possible locations in a repeat-rich genome can results in a _lot_ of alignments. A reimplementation of Polypolish's algorithm in a more efficient language (like C++ or Rust) is probably called for.
+
+Nothing about Polypolish is intrinsically limited to bacterial genomes – its approach should work on eukaryotes too. However, I've only ever used it on bacterial genomes, and due to the aforementioned RAM usage, it may be impractical to run Polypolish on a eukaryote genome. Try at your own risk!
+
 
 ## Where to begin?
 
