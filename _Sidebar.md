@@ -5,5 +5,5 @@
 * How Polypolish works
   * [[Toy example]]
   * [[Alignment trimming]]
-* [[Local realignment]]
+  * [[Local realignment]]
 * [[FAQ and miscellaneous tips]]
