@@ -1,3 +1,7 @@
+Polypolish does _not_ perform local realignment. However, the concept is relevant and I thought it deserved a wiki page. So if you're interested, read on...
+
+
+
 ## What is local realignment?
 
 Most read alignment strategies align each read independently. I.e. a read's alignment doesn't depend on other reads in the read set. However, there can often be multiple ways of aligning reads around indels, and some alignments will make the 'wrong' choice. This is especially common when an indel is near the end of a read.
