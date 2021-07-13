@@ -1,4 +1,4 @@
-Polypolish runs on macOS and Linux. It requires [Python](https://www.python.org) 3.6 or later. It doesn't require any Python packages (unless you want to run the automated tests in which case you'll need [Pytest](https://docs.pytest.org/)).
+Polypolish runs on macOS and Linux. It requires [Python](https://www.python.org) 3.6 or later. It doesn't require any Python packages (unless you want to run the [automated tests](https://github.com/rrwick/Polypolish/tree/main/test) in which case you'll need [Pytest](https://docs.pytest.org/)).
 
 
 
