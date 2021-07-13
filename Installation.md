@@ -15,9 +15,9 @@ python3 -m pip install git+https://github.com/rrwick/Polypolish.git
 polypolish --help
 ```
 
-If you would like to install Polypolish with PyPy (see [[software requirements]]), then replace `python3` with `pypy3` in those commands.
+If you would like to install Polypolish with [PyPy](https://www.pypy.org) (recommended if you can, see [[software requirements]]), then replace `python3` with `pypy3` in those commands.
 
-If one of the above commands works for you, then you're done! If not, read on.
+The above commands work for you, then you're done! If not, read on.
 
 
 
