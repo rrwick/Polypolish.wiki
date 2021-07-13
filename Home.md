@@ -12,8 +12,16 @@ Long-read assemblies that have been polished with short reads can be very accura
 
 ## The solution
 
+Polypolish is a short-read polishing tool that differs from existing tools in an important way: it takes as input short-read alignments where each read is aligned to _all_ possible locations. This means that errors in repeats will be covered by short-read alignments, and Polypolish can therefore fix those errors. For an illustrated walk-through of how it works, check out the [[Toy example]] page of this wiki.
+
+In my tests, Polypolish outperformed other short-read polishing tools on long-read assemblies of bacterial genomes. A manuscript is in the works – stay tuned!
+
 
 ## Some caveats
+
+No polishing tool is perfect, Polypolish included. This means that you should make your long-read assembly as accurate as possible before doing any short-read polishing. [Trycycler](https://github.com/rrwick/Trycycler) can deliver assemblies which are high-accuracy and misassembly-free. Then long-read polishing with [Medaka](https://github.com/nanoporetech/medaka) can further improve accuracy, and this should be done before running Polypolish.
+
+Since different short-read polishers use difference algorithms, I have found that using a combination of tools can deliver more accurate assemblies than any one tool. Aside from Polypolish, my polishers are [HyPo](https://github.com/kensung-lab/hypo), [ntEdit](https://github.com/bcgsc/ntEdit), [Pilon](https://github.com/broadinstitute/pilon) and [POLCA](https://github.com/alekseyzimin/masurca) – try using them in combination with Polypolish. In particular, I've seen very nice results by polishing first with Polypolish, then with HyPo and finally with ntEdit.
 
 
 ## Where to begin?
