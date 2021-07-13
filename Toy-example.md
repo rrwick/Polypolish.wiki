@@ -54,6 +54,9 @@ For positions with no valid sequences (e.g. due to low read depth), Polypolish w
 
 ## Debug output
 
+If you are interested in per-base polishing information, you can use Polypolish's `--debug` option to save a tab-delimited table to file. For each position of the assembly, you can see the assembly base, depth, threshold depth, read sequence pileup, status and new base. The status can be `none` (no valid options), `multiple` (more than one valid option), `kept` (one valid option which matches the assembly base) and `changed` (one valid option which differs from the assembly base).
+
+Here is what this file looks like for our toy example:
 ```
 name   pos  base  depth  threshold  pileup        status   new_base
 draft  0    G     1.0    5          Gx1           none     G
