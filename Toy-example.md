@@ -5,7 +5,7 @@ Here is the assembly genome which contains three errors (that we aim to fix):
 <p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/draft.png" alt="assembly" width="70%"></p>
 
 And here are the error-free short reads which we will use to polish the assembly:
-<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/reads.png" alt="reads" width="45%"></p>
+<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/reads.png" alt="reads" width="70%"></p>
 
 While this example is tiny, it can still be run in Polypolish, so download the files here if you want to try for yourself: [`assembly.fasta`](https://github.com/rrwick/Polypolish/wiki/files/toy_example/assembly.fasta), [`reads.fastq`](https://github.com/rrwick/Polypolish/wiki/files/toy_example/reads.fastq), [`alignments.sam`](https://github.com/rrwick/Polypolish/wiki/files/toy_example/alignments.sam)
 
