@@ -31,7 +31,7 @@ To solve this problem, Polypolish trims a few bases off the end of the alignment
 * Whatever base is at the end of the alignment is trimmed off, however many times it occurs. So if an alignment ends in GGG, all three Gs are trimmed.
 * One more additional base is trimmed off.
 
-Or if you prefer your logic written out in Python:
+Or if you prefer the logic in Python:
 ```python
 last_base = aligned_bases[-1]
 while aligned_bases[-1] == last_base:
