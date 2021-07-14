@@ -34,13 +34,23 @@ polypolish draft.fasta alignments_1.sam alignments_2.sam > polished.fasta
 ```
 
 
-## Using unpaired short reads
+## Using other types of short reads
 
-Polypolish also works with unpaired reads. Just follow the same process as for paired-end reads, but with only one read/alignment file:
+Polypolish works with any number of SAM files, so unpaired reads are easy:
 ```bash
 bwa index draft.fasta
 bwa mem -t 16 -a draft.fasta reads.fastq.gz > alignments.sam
 polypolish draft.fasta alignments.sam > polished.fasta
+```
+
+And multiple paired-end read sets work too:
+```bash
+bwa index draft.fasta
+bwa mem -t 16 -a draft.fasta reads_a_1.fastq.gz > alignments_a_1.sam
+bwa mem -t 16 -a draft.fasta reads_a_2.fastq.gz > alignments_a_2.sam
+bwa mem -t 16 -a draft.fasta reads_b_1.fastq.gz > alignments_b_1.sam
+bwa mem -t 16 -a draft.fasta reads_b_2.fastq.gz > alignments_b_2.sam
+polypolish draft.fasta alignments_*.sam > polished.fasta
 ```
 
 
