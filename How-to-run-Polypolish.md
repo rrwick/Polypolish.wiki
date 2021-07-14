@@ -4,7 +4,7 @@
 bwa index draft.fasta
 bwa mem -t 16 -a draft.fasta reads_1.fastq.gz > alignments_1.sam
 bwa mem -t 16 -a draft.fasta reads_2.fastq.gz > alignments_2.sam
-polypolish -a draft.fasta -1 alignments_1.sam -2 alignments_2.sam > polished.fasta
+polypolish draft.fasta alignments_1.sam alignments_2.sam > polished.fasta
 ```
 
 
@@ -28,9 +28,9 @@ Important things to note here:
 * The `-a` option is key! This makes BWA align each read to _all_ possible locations, not just the best location. Polypolish needs this to polish repeat sequences.
 * You have to align the two read files separately. I.e. don't align both read files with a single `bwa mem` command. This is because BWA's `-a` option doesn't work with paired-end alignment.
 
-Then give the alignments and the draft genome to Polypolish. It will output information to stderr and the polished assembly to stdout, so redirect its output to a file:
+Then give the draft genome and the alignments to Polypolish. It will output information to stderr and the polished assembly to stdout, so redirect its output to a file:
 ```bash
-polypolish -a draft.fasta -1 alignments_1.sam -2 alignments_2.sam > polished.fasta
+polypolish draft.fasta alignments_1.sam alignments_2.sam > polished.fasta
 ```
 
 
@@ -40,7 +40,7 @@ Polypolish also works with unpaired reads. Just follow the same process as for p
 ```bash
 bwa index draft.fasta
 bwa mem -t 16 -a draft.fasta reads.fastq.gz > alignments.sam
-polypolish -a draft.fasta -1 alignments.sam > polished.fasta
+polypolish draft.fasta alignments.sam > polished.fasta
 ```
 
 
@@ -48,8 +48,9 @@ polypolish -a draft.fasta -1 alignments.sam > polished.fasta
 
 If you run `polypolish --help`, you will see this:
 ```
-usage: polypolish -a ASSEMBLY -1 SAM1 [-2 SAM2] [-m MAX_ERRORS] [-d MIN_DEPTH] [-f MIN_FRACTION]
-                  [--debug DEBUG] [-h] [--version]
+usage: polypolish [-m MAX_ERRORS] [-d MIN_DEPTH] [-f MIN_FRACTION] [--debug DEBUG] [-h]
+                  [--version]
+                  assembly sam [sam ...]
 
   _____        _                       _  _       _     
  |  __ \      | |                     | |(_)     | |    
@@ -63,11 +64,8 @@ usage: polypolish -a ASSEMBLY -1 SAM1 [-2 SAM2] [-m MAX_ERRORS] [-d MIN_DEPTH] [
 Polypolish: a tool for polishing a long-read assembly with short reads
 
 Inputs:
-  -a ASSEMBLY, --assembly ASSEMBLY
-                                 Assembly to polish (FASTA format, required)
-  -1 SAM1, --sam1 SAM1           Input short read alignments, unpaired or first in pair (SAM
-                                 format, required)
-  -2 SAM2, --sam2 SAM2           Input short read alignments, second in pair (SAM format)
+  assembly                       Assembly to polish (FASTA format)
+  sam                            Input short read alignments (SAM format, one or more files)
 
 Settings:
   -m MAX_ERRORS, --max_errors MAX_ERRORS
