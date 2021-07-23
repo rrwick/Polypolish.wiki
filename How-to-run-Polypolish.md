@@ -58,10 +58,6 @@ polypolish draft.fasta alignments_*.sam > polished.fasta
 
 If you run `polypolish --help`, you will see this:
 ```
-usage: polypolish [-m MAX_ERRORS] [-d MIN_DEPTH] [-f MIN_FRACTION] [--debug DEBUG] [-h]
-                  [--version]
-                  assembly sam [sam ...]
-
   _____        _                       _  _       _     
  |  __ \      | |                     | |(_)     | |    
  | |__) |___  | | _   _  _ __    ___  | | _  ___ | |__  
@@ -71,26 +67,28 @@ usage: polypolish [-m MAX_ERRORS] [-d MIN_DEPTH] [-f MIN_FRACTION] [--debug DEBU
                    __/ || |                             
                   |___/ |_|                             
 
-Polypolish: a tool for polishing a long-read assembly with short reads
+Polypolish v0.4.0
+short-read polishing of long-read assemblies
+github.com/rrwick/Polypolish
 
-Inputs:
-  assembly                       Assembly to polish (FASTA format)
-  sam                            Input short read alignments (SAM format, one or more files)
+USAGE:
+    polypolish [OPTIONS] <assembly> <sam>...
 
-Settings:
-  -m MAX_ERRORS, --max_errors MAX_ERRORS
-                                 Ignore alignments with more than this number of mismatches and
-                                 indels (default: 10)
-  -d MIN_DEPTH, --min_depth MIN_DEPTH
-                                 A base must occur at least this many times in the pileup to be
-                                 considered valid (default: 5)
-  -f MIN_FRACTION, --min_fraction MIN_FRACTION
-                                 A base must make up at least this fraction of the pileup to be
-                                 considered valid (default: 0.5)
-  --debug DEBUG                  Optional file in which to store per-base information for
-                                 debugging purposes
+ARGS:
+    <assembly>    Assembly to polish (FASTA format)
+    <sam>...      Short read alignments (SAM format, one or more files)
 
-Help:
-  -h, --help                     Show this help message and exit
-  --version                      Show program's version number and exit
+FLAGS:
+    -h, --help       Prints help information
+    -V, --version    Prints version information
+
+OPTIONS:
+        --debug <debug>                  Optional file to store per-base information for debugging
+                                         purposes
+    -m, --max_errors <max-errors>        Ignore alignments with more than this many mismatches and
+                                         indels [default: 10]
+    -d, --min_depth <min-depth>          A base must occur at least this many times in the pileup to be
+                                         considered valid [default: 5]
+    -f, --min_fraction <min-fraction>    A base must make up at least this fraction of the pileup to be
+                                         considered valid [default: 0.5]
 ```
