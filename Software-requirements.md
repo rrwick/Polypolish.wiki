@@ -1,4 +1,4 @@
-Polypolish runs on macOS and Linux. It is coded in [Rust](https://www.rust-lang.org/), so you'll need to install Rust if you want to build Polypolish from source. However, many users can simply download prebuilt binaries for their OS and will therefore not need Rust installed (see [[Installation]] for more detail).
+Polypolish runs on macOS and Linux. It is coded in [Rust](https://www.rust-lang.org/), so you'll need to install Rust if you want to build Polypolish from source. However, many users can simply download pre-built binaries for their OS and will therefore not need Rust installed (see [[Installation]] for more detail).
 
 
 
