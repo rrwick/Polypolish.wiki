@@ -39,7 +39,7 @@ while aligned_bases[-1] == last_base:
 aligned_bases.pop()
 ```
 
-After applying this logic, the alignments look like this (trimmed bases in light grey):
+After applying this logic, the alignments look like this (trimmed bases shown faintly):
 
 <p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/alignment_trimming/alignments_with_trimming.png" alt="alignments with trimming" width="90%"></p>
 
