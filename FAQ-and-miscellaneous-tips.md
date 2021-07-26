@@ -15,7 +15,7 @@
 
 
 
-# Can I use Polypolish on eukaryote genomes?
+## Can I use Polypolish on eukaryote genomes?
 
 Maybe - I've only ever used it on bacterial genomes myself 😅
 
