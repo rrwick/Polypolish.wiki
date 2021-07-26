@@ -28,6 +28,6 @@ If your SAM files have gotten out of order, you can use the samtools 'sort by re
 samtools sort -n -O sam alignments.sam > alignments_sorted.sam
 ```
 
-Assuming your SAM file(s) meet the above requirement (all alignments for each read are grouped on adjacent lines), then the order of the SAM file does _not_ matter. E.g. if you reversed the order of lines in your SAM file with [`tac`](https://www.gnu.org/software/coreutils/manual/html_node/tac-invocation.html), Polypolish will still run and it will produce identical output.
+Assuming your SAM files meet the above requirement (all alignments for each read are grouped on adjacent lines), then the order of the SAM file does _not_ matter. E.g. if you reverse the order of lines in your SAM file with [`tac`](https://www.gnu.org/software/coreutils/manual/html_node/tac-invocation.html), Polypolish will still run and it will produce identical output.
 
 
