@@ -1,3 +1,14 @@
+## Table of contents
+
+* [Can I align my paired-end reads in a single BWA-MEM command?](#can-i-align-my-paired-end-reads-in-a-single-bwa-mem-command)
+* [Does the order of alignments in the SAM file matter?](#does-the-order-of-alignments-in-the-sam-file-matter)
+* [Can I use Bwa-mem2 instead of BWA-MEM?](#can-i-use-bwa-mem2-instead-of-bwa-mem)
+
+
+
+
+
+
 ## Can I align my paired-end reads in a single BWA-MEM command?
 
 The [[How to run Polypolish]] page instructs you to align paired-end reads into separate SAM files like this:
@@ -31,3 +42,7 @@ samtools sort -n -O sam alignments.sam > alignments_sorted.sam
 Assuming your SAM files meet the above requirement (all alignments for each read are grouped on adjacent lines), then the order of the SAM file does _not_ matter. E.g. if you reverse the order of lines in your SAM file with [`tac`](https://www.gnu.org/software/coreutils/manual/html_node/tac-invocation.html), Polypolish will still run and it will produce identical output.
 
 
+
+## Can I use Bwa-mem2 instead of BWA-MEM?
+
+Yes! [Bwa-mem2](https://github.com/bwa-mem2/bwa-mem2) is a faster implementation of BWA-MEM. It produces nearly identical alignments to BWA-MEM, so its alignments are definitely appropriate for use with Polypolish.
