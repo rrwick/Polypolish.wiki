@@ -3,6 +3,7 @@
 * [Can I align my paired-end reads in a single BWA-MEM command?](#can-i-align-my-paired-end-reads-in-a-single-bwa-mem-command)
 * [Does the order of alignments in the SAM file matter?](#does-the-order-of-alignments-in-the-sam-file-matter)
 * [Can I use Bwa-mem2 instead of BWA-MEM?](#can-i-use-bwa-mem2-instead-of-bwa-mem)
+* [Can I use Bowtie2 instead of BWA-MEM?](#can-i-use-bowtie2-instead-of-bwa-mem)
 
 
 
@@ -46,3 +47,17 @@ Assuming your SAM files meet the above requirement (all alignments for each read
 ## Can I use Bwa-mem2 instead of BWA-MEM?
 
 Yes! [Bwa-mem2](https://github.com/bwa-mem2/bwa-mem2) is a faster implementation of BWA-MEM. It produces nearly identical alignments to BWA-MEM, so its alignments are definitely appropriate for use with Polypolish.
+
+
+
+## Can I use Bowtie2 instead of BWA-MEM?
+
+[Bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml) is another popular short-read aligner, and like BWA-MEM, it has an option (`-a`) to align each read to all possible locations. So yes, you can use it to generate alignments for Polypolish!
+
+Example alignment commands with Bowtie2 might look something like this:
+```bash
+bowtie2 -a -p 16 -x draft.fasta -U reads_1.fastq.gz > alignments_1.sam
+bowtie2 -a -p 16 -x draft.fasta -U reads_2.fastq.gz > alignments_2.sam
+```
+
+However, I used BWA-MEM when developing and testing Polypolish, and I've only briefly tried using Bowtie2. So BWA-MEM is probably the safer choice.
