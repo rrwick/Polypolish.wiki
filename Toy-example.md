@@ -1,11 +1,11 @@
 This page will show how Polypolish works using a small and simple example. The genome in this example is only 100-bp long and has a 20-bp two-copy repeat:
-<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/reference.png" alt="reference" width="70%"></p>
+<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/reference.png" alt="reference" width="80%"></p>
 
 Here is the assembly genome which contains three errors (that we aim to fix):
-<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/draft.png" alt="assembly" width="70%"></p>
+<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/draft.png" alt="assembly" width="80%"></p>
 
 And here are the error-free short reads which we will use to polish the assembly:
-<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/reads.png" alt="reads" width="70%"></p>
+<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/reads.png" alt="reads" width="80%"></p>
 
 While this example is tiny, it can still be run in Polypolish, so download the files here if you want to try for yourself: [`assembly.fasta`](https://github.com/rrwick/Polypolish/wiki/files/toy_example/assembly.fasta), [`reads.fastq`](https://github.com/rrwick/Polypolish/wiki/files/toy_example/reads.fastq), [`alignments.sam`](https://github.com/rrwick/Polypolish/wiki/files/toy_example/alignments.sam)
 
@@ -15,14 +15,14 @@ While this example is tiny, it can still be run in Polypolish, so download the f
 ### One alignment per read (the wrong way)
 
 Aligning reads in the normal way (i.e. using default aligner settings) involves putting each read in its single best position. If there are multiple equally good positions, then one is chosen at random. This would result in alignments that look like this:
-<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/alignments_one.png" alt="read alignments (one per read)" width="70%"></p>
+<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/alignments_one.png" alt="read alignments (one per read)" width="80%"></p>
 
 This illustrates the problem with that alignment strategy: the error in the first copy of the repeat has caused reads from that part of the genome to align to the second copy of the repeat. This has left no reads aligning over the error.
 
 ### All alignments (the right way)
 
 If we instead align each read to _all_ possible locations, we get alignments that look like this:
-<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/alignments_all.png" alt="read alignments (all per read)" width="70%"></p>
+<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/alignments_all.png" alt="read alignments (all per read)" width="80%"></p>
 
 I've coloured the reads which align to multiple locations in red. Now we have reads aligning over the error in the repeat, and these are the kind of alignments that Polypolish was built to take.
 
@@ -32,7 +32,7 @@ I've coloured the reads which align to multiple locations in red. Now we have re
 
 Using an all-alignments input, Polypolish tallies up the read sequences at each position of the assembly to make a pileup. You can visualise the process as taking the alignment (drawn above) and squashing down each column to remove the empty space:
 
-<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/pileup.png" alt="pileup" width="70%"></p>
+<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/pileup.png" alt="pileup" width="80%"></p>
 
 Some things to note:
 * Each base of the assembly usually corresponds to a single base from the reads. However, a deletion in the reads relative to the assembly results in no base (shown as `-`) and an insertion in the reads relative to the assembly results in multiple bases at one position (a squished `CT` in this example).
@@ -46,7 +46,7 @@ Some things to note:
 At each position of the assembly, a valid sequence is one which occurs more times than the threshold depth. For any position in the assembly with one and only one valid sequence, Polypolish will set that assembly position to the valid sequence. If the valid sequence and the assembly base differ, this will result in a change to the assembly (the repair of an error).
 
 In our example, changes occur at three positions:
-<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/fixes.png" alt="fixes" width="70%"></p>
+<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/fixes.png" alt="fixes" width="80%"></p>
 
 These changes correspond to the three errors in the assembly, so the resulting genome is error free!
 
