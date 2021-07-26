@@ -1,6 +1,6 @@
 ## Table of contents
 
-* [Can I use Polypolish on eukaryote genomes?](#can-i-use-polypolish-on-eukaryote-genomes)
+* [Does Polypolish work on eukaryote genomes?](#does-polypolish-work-on-eukaryote-genomes)
 * [Can I align my paired-end reads in a single BWA-MEM command?](#can-i-align-my-paired-end-reads-in-a-single-bwa-mem-command)
 * [Does the order of alignments in the SAM file matter?](#does-the-order-of-alignments-in-the-sam-file-matter)
 * [Can I use Bwa-mem2 instead of BWA-MEM?](#can-i-use-bwa-mem2-instead-of-bwa-mem)
@@ -15,7 +15,7 @@
 
 
 
-## Can I use Polypolish on eukaryote genomes?
+## Does Polypolish work on eukaryote genomes?
 
 Maybe - I've only ever used it on bacterial genomes myself 😅
 
