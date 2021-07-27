@@ -92,3 +92,14 @@ OPTIONS:
     -f, --min_fraction <min-fraction>    A base must make up at least this fraction of the pileup to be
                                          considered valid [default: 0.5]
 ```
+
+
+## Performance
+
+Polypolish is quick and efficient, at least on the bacterial genomes I've tested it on:
+* A small and simple bacterial genome should take less than a minute to polish and use less than a gigabyte of RAM.
+* A big or complex (i.e. repeat rich) bacterial genome can take a few minutes to polish and use a few gigabytes of RAM.
+
+Polypolish itself is single-threaded, but BWA-MEM parallelises well, so use as many threads as you have available when preparing the alignments for Polypolish.
+
+I haven't tested Polypolish on eukaryote genomes, so I'm unsure of its performance in that context (see [[this relevant question in the FAQ|FAQ-and-miscellaneous-tips#does-polypolish-work-on-eukaryote-genomes]]).
