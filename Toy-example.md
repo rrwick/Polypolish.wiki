@@ -1,7 +1,7 @@
 This page will show how Polypolish works using a small and simple example. The genome in this example is only 100-bp long and has a 20-bp two-copy repeat:
 <p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/reference.png" alt="reference" width="90%"></p>
 
-Here is the assembly genome which contains three errors (that we aim to fix):
+Here is the assembly which contains three errors (that we aim to fix):
 <p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/draft.png" alt="assembly" width="90%"></p>
 
 And here are the error-free short reads which we will use to polish the assembly:
