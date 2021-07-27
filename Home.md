@@ -28,4 +28,4 @@ Nothing about Polypolish is intrinsically specific to bacterial genomes – its 
 
 ## Where to begin?
 
-Check out the [[Software requirements]] and [[Installation]] pages to get Polypolish up and running. Then the [[How to run Polypolish]] page will show you how to use it. Don't worry – it's pretty simple!
+Check out the [[Software requirements]] and [[Installation]] pages to get Polypolish up and running. Then the [[How to run Polypolish]] page will show you how to use it.
