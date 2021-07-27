@@ -1,5 +1,6 @@
 ## Table of contents
 
+* [Polypolish performance](#polypolish-performance)
 * [Does Polypolish work on eukaryote genomes?](#does-polypolish-work-on-eukaryote-genomes)
 * [Can I align my paired-end reads in a single BWA-MEM command?](#can-i-align-my-paired-end-reads-in-a-single-bwa-mem-command)
 * [Does the order of alignments in the SAM file matter?](#does-the-order-of-alignments-in-the-sam-file-matter)
@@ -8,12 +9,21 @@
 
 
 
+<br>
+
+## Polypolish performance
+
+Polypolish is quick and efficient, at least on the bacterial genomes I've tested it on:
+* A small and simple bacterial genome should take less than a minute to polish and use less than a gigabyte of RAM.
+* A big or complex (i.e. repeat rich) bacterial genome can take a few minutes to polish and use a few gigabytes of RAM.
+
+Polypolish itself is single-threaded, but BWA-MEM parallelises well, so use as many threads as you have available when preparing the alignments for Polypolish.
+
+I haven't tested Polypolish on eukaryote genomes, so I'm unsure of its performance in that context (see [the following question](#does-polypolish-work-on-eukaryote-genomes)).
 
 
 
-
-
-
+<br>
 
 ## Does Polypolish work on eukaryote genomes?
 
@@ -26,6 +36,8 @@ To illustrate the problem, I'll use two bacterial genomes I have used with Polyp
 If you do try Polypolish on a big genome, let me know how well (or not well) it worked.
 
 
+
+<br>
 
 ## Can I align my paired-end reads in a single BWA-MEM command?
 
@@ -42,6 +54,8 @@ bwa mem -t 16 -a draft.fasta reads_1.fastq.gz reads_2.fastq.gz > alignments.sam
 **DON'T DO THIS!** While that BWA-MEM command will run successfully, it will _not_ make a SAM file appropriate for use with Polypolish. BWA-MEM's `-a` option (which Polypolish relies on to polish repeat regions) has no effect when used on paired read files, so the combined command will only have a single alignment for each read.
 
 
+
+<br>
 
 ## Does the order of alignments in the SAM file matter?
 
@@ -61,11 +75,15 @@ Assuming your SAM files meet the above requirement (all alignments for each read
 
 
 
+<br>
+
 ## Can I use Bwa-mem2 instead of BWA-MEM?
 
 Yes! [Bwa-mem2](https://github.com/bwa-mem2/bwa-mem2) is a faster implementation of BWA-MEM. It produces nearly identical alignments to BWA-MEM, so its alignments are definitely appropriate for use with Polypolish.
 
 
+
+<br>
 
 ## Can I use Bowtie2 instead of BWA-MEM?
 
