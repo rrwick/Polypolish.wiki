@@ -55,6 +55,16 @@ polypolish draft.fasta alignments_*.sam > polished.fasta
 ```
 
 
+## Debug file
+
+Polypolish has a `--debug` option which you can use to save per-base polishing information in a tab-delimited format. You can use it like this:
+```bash
+polypolish --debug polished.tsv draft.fasta alignments_1.sam alignments_2.sam > polished.fasta
+```
+
+The resulting file will have one line for each base of the assembly, so it will be hundreds of megabytes in size for a typical bacterial genome. See the [[Toy example]] page for an example of what this file looks like.
+
+
 ## Help text
 
 If you run `polypolish --help`, you will see this:
