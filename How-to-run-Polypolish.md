@@ -86,8 +86,8 @@ USAGE:
     polypolish [OPTIONS] <assembly> <sam>...
 
 ARGS:
-    <assembly>    Assembly to polish (FASTA format, one file)
-    <sam>...      Short read alignments (SAM format, one or more files)
+    <assembly>    Assembly to polish (one file in FASTA format)
+    <sam>...      Short read alignments (one or more files in SAM format)
 
 FLAGS:
     -h, --help       Prints help information
