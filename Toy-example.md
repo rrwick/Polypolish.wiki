@@ -43,7 +43,13 @@ Some things to note:
 
 ## Fixing errors
 
-At each position of the assembly, a valid sequence is one which occurs more times than the threshold depth. For any position in the assembly with one and only one valid sequence, Polypolish will set that assembly position to the valid sequence. If the valid sequence and the assembly base differ, this will result in a change to the assembly (the repair of an error).
+Polypolish will look for positions of the assembly where all of the following are true:
+* There is one and only valid sequence. A valid sequence is defined as as sequence in the pileup which occurs more times than the threshold depth (controlled by `--min_depth` and `--min_fraction`).
+* The one valid sequence differs from the assembly base.
+* The read depth is sufficiently high (controlled by `--min_depth`).
+* The highest count in the pileup is sufficiently higher than the second-highest count (controlled by `--min_ratio`).
+
+When all of those conditions are true, Polypolish will change that position of the assembly (the repair of an error).
 
 In our example, changes occur at three positions:
 <p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/fixes.png" alt="fixes" width="90%"></p>
