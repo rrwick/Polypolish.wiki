@@ -78,7 +78,7 @@ If you run `polypolish --help`, you will see this:
                    __/ || |                             
                   |___/ |_|                             
 
-Polypolish v0.4.0
+Polypolish v0.4.2
 short-read polishing of long-read assemblies
 github.com/rrwick/Polypolish
 
@@ -102,4 +102,6 @@ OPTIONS:
                                          considered valid [default: 5]
     -f, --min_fraction <min-fraction>    A base must make up at least this fraction of the pileup to be
                                          considered valid [default: 0.5]
+    -r, --min_ratio <min-ratio>          A base will only be changed if the best option occurs this many
+                                         times more often than the second-best option [default: 2.0]
 ```
