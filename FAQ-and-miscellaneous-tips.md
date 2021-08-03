@@ -1,6 +1,7 @@
 ## Table of contents
 
 * [Polypolish performance](#polypolish-performance)
+* [Adjusting Polypolish options](#adjusting-polypolish-options)
 * [Does Polypolish work on eukaryote genomes?](#does-polypolish-work-on-eukaryote-genomes)
 * [Can I align my paired-end reads in a single BWA-MEM command?](#can-i-align-my-paired-end-reads-in-a-single-bwa-mem-command)
 * [Does the order of alignments in the SAM file matter?](#does-the-order-of-alignments-in-the-sam-file-matter)
@@ -20,6 +21,32 @@ Polypolish is quick and efficient, at least on the bacterial genomes I've tested
 Polypolish itself is single-threaded, but BWA-MEM parallelises well, so use as many threads as you have available when preparing the alignments for Polypolish.
 
 I haven't tested Polypolish on eukaryote genomes, so I'm unsure of its performance in that context (see [the following question](#does-polypolish-work-on-eukaryote-genomes)).
+
+
+
+<br>
+
+## Adjusting Polypolish options
+
+Polypolish is designed to be conservative in its error correction. I.e. it only corrects errors when there is strong evidence to do so. This means it is more likely to suffer from false negatives (failing to correct an error) than false positions (introducing an error).
+
+Polypolish's default options are:
+```
+--min_depth 5 --min_fraction 0.5 --min_ratio 2
+```
+
+If you want Polypolish to be less conservative (i.e. more willing to fix errors but with an increased risk of introducing errors), you could use these options:
+```
+--min_depth 3 --min_fraction 0.3 --min_ratio 1
+```
+
+If you want Polypolish to be more conservative (i.e. only fixing errors when the evidence is _very_ strong), you could use these options:
+```
+--min_depth 15 --min_fraction 0.7 --min_ratio 5
+```
+
+See the [[Toy example]] page for a deeper explanation of how these options work.
+
 
 
 
