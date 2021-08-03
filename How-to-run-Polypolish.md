@@ -100,8 +100,8 @@ OPTIONS:
                                          indels [default: 10]
     -d, --min_depth <min-depth>          A base must occur at least this many times in the pileup to be
                                          considered valid [default: 5]
-    -f, --min_fraction <min-fraction>    A base must make up at least this fraction of the pileup to be
-                                         considered valid [default: 0.5]
+    -f, --min_fraction <min-fraction>    A base must make up at least this fraction of the read depth to
+                                         be considered valid [default: 0.5]
     -r, --min_ratio <min-ratio>          A base will only be changed if the best option occurs this many
                                          times more often than the second-best option [default: 2.0]
 ```
