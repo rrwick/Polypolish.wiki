@@ -20,7 +20,7 @@ Polypolish is quick and efficient, at least on the bacterial genomes I've tested
 
 Polypolish itself is single-threaded, but BWA-MEM parallelises well, so use as many threads as you have available when preparing the alignments for Polypolish.
 
-I haven't tested Polypolish on eukaryote genomes, so I'm unsure of its performance in that context (see [the following question](#does-polypolish-work-on-eukaryote-genomes)).
+I haven't tested Polypolish on eukaryote genomes, so I'm unsure of its performance in that context (see [this question](#does-polypolish-work-on-eukaryote-genomes)).
 
 
 
