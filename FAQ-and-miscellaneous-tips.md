@@ -32,17 +32,17 @@ Polypolish is designed to be conservative in its error correction. I.e. it only 
 
 Polypolish's default options are:
 ```
---min_depth 5 --min_fraction 0.5 --min_ratio 2
+--min_depth 5 --fraction_invalid 0.2 --fraction_valid 0.5
 ```
 
 If you want Polypolish to be less conservative (i.e. more willing to fix errors but with an increased risk of introducing errors), you could use these options:
 ```
---min_depth 3 --min_fraction 0.3 --min_ratio 1
+--min_depth 3 --fraction_invalid 0.3 --fraction_valid 0.4
 ```
 
 If you want Polypolish to be more conservative (i.e. only fixing errors when the evidence is _very_ strong), you could use these options:
 ```
---min_depth 15 --min_fraction 0.7 --min_ratio 5
+--min_depth 15 --fraction_invalid 0.1 --fraction_valid 0.6
 ```
 
 See the [[Toy example]] page for a deeper explanation of how these options work.
