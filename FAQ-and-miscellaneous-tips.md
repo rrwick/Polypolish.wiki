@@ -28,7 +28,7 @@ I haven't tested Polypolish on eukaryote genomes, so I'm unsure of its performan
 
 ## Adjusting Polypolish options
 
-Polypolish is designed to be conservative in its error correction. I.e. it only corrects errors when there is strong evidence to do so. This means it is more likely to suffer from false negatives (failing to correct an error) than false positions (introducing an error).
+Polypolish is designed to be conservative in its error correction, i.e. it only corrects errors when there is strong evidence to do so. This means it is more likely to suffer from false negatives (failing to correct an error) than false positions (introducing an error).
 
 Polypolish's default options are:
 ```
