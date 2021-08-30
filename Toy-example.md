@@ -44,22 +44,22 @@ Some things to note:
 ## Fixing errors
 
 Polypolish will assess these conditions for each position in the pileup:
-1. There is one and only valid sequence. A valid sequence is defined as as sequence in the pileup which occurs more times than the valid threshold depth (controlled by `--min_depth` and `--fraction_valid`).
-2. Any other sequences are invalid. An invalid sequence occurs fewer times than the invalid threshold depth (controlled by `--fraction_invalid`).
+1. All sequences are either valid (greater than or equal to the valid threshold depth) or invalid (less than the invalid threshold depth). I.e. none of the sequences fall in between those two thresholds which would indicate ambiguous validity.
+1. There is one and only one valid sequence. A valid sequence is defined as as sequence in the pileup which occurs more times than the valid threshold depth (controlled by `--min_depth` and `--fraction_valid`).
 3. The read depth is sufficiently high (controlled by `--min_depth`).
 4. The one valid sequence differs from the assembly base.
 
 The possible outcomes are:
-* If all four conditions are true, that indicates an error in need of repair. Polypolish will change that position of the assembly to the pileup's valid sequence.
-* If conditions 1–3 are true but condition 4 is false, that simply means that the pileup agrees with the assembly and no change is needed. This should be the outcome for most positions in the assembly.
-* If any of conditions 1–3 are false, then there something unclear about this position: no valid sequence, multiple valid sequences, one or more sequences falling between validity and invalidity, or low read depth. In this case, Polypolish plays it safe and does not make a change.
+* If all four conditions are true, that indicates an error in need of repair. Polypolish will change that base of the assembly to the pileup's valid sequence.
+* If conditions 1–3 are true but condition 4 is false, that simply means that the pileup agrees with the assembly's base and no change is needed. This should be the most common outcome.
+* If any of conditions 1–3 are false, then something is unclear about this position: no valid sequence, multiple valid sequences, one or more ambiguously valid sequences, or low read depth. Polypolish plays it safe and does not make a change.
 
 In our example, repairs occur at three positions:
 <p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/fixes.png" alt="fixes" width="90%"></p>
 
 These changes correspond to the three errors in the assembly, so the resulting genome is error free!
 
-Since Polypolish only makes a change in unambiguous cases, it is unlikely to _introduce_ an error into the assembly genome. So you can be reasonably sure that the output of Polypolish is at least no worse than the input. It is a 'do no harm' polishing strategy (a term I'm borrowing from [this paper](https://www.biorxiv.org/content/10.1101/2021.07.02.450803v1)).
+Since Polypolish only makes a change in unambiguous cases, it is unlikely to _introduce_ an error into the assembly genome. So you can be reasonably sure that the output of Polypolish is at least no worse than the input. It is a 'do no harm' polishing strategy (credit to [this paper](https://www.biorxiv.org/content/10.1101/2021.07.02.450803v1) for that term).
 
 
 ## Debug output
