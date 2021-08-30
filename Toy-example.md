@@ -37,17 +37,24 @@ Using an all-alignments input, Polypolish tallies up the read sequences at each 
 Some things to note:
 * Each base of the assembly usually corresponds to a single base from the reads. However, a deletion in the reads relative to the assembly results in no base (shown as `-`) and an insertion in the reads relative to the assembly results in multiple bases at one position (a squished `CT` in this example).
 * The shaded green area represents the read depth at each position of the assembly. In non-repetitive regions (where reads align to only one position), the read depth is equivalent to the number of alignments. But for repetitive regions, the read depth is less than the number of alignments. This is because reads with multiple alignments only contribute fractional depth to each of their locations. E.g. when a read aligns to two possible places, it adds 0.5 depth to each of those places.
-* The dotted red line represents the threshold depth (used in the next step). Polypolish sets this at each position to either 5 (adjustable with `--min_depth`) or half the read depth (adjustable with `--min_fraction`), whichever is larger. This toy example has low read depth, so the threshold depth is the minimum (5) for many positions of the assembly. In a real situation (with higher read depth), the threshold depth would be half the read depth for most positions of the assembly.
+* The dotted red lines represent the threshold depths (used in the next step and explained more there). For the invalid threshold depth (bottom dotted red line), Polypolish sets this to 20% of the read depth (adjustable with `--fraction_invalid`). For the valid threshold depth (top dotted red line), Polypolish sets this to either 5 (adjustable with `--min_depth`) or half the read depth (adjustable with `--fraction_valid`), whichever is larger. This toy example has low read depth, so the valid threshold depth is the minimum (5) for many positions of the assembly. In a real situation (with higher read depth), the valid threshold depth would be half the read depth for most positions of the assembly.
 * You might notice that the pileup seems to be missing some sequences which were in the alignment. E.g. a few reads aligned all the way to the end of the assembly, but in the pileup there are two bases at the end with no sequence. This is due to Polypolish's [[alignment trimming]] logic.
 
 
 ## Fixing errors
 
-Polypolish will look for positions of the assembly where all of the following are true:
-* There is one and only valid sequence. A valid sequence is defined as as sequence in the pileup which occurs more times than the threshold depth (controlled by `--min_depth` and `--min_fraction`).
-* The one valid sequence differs from the assembly base.
-* The read depth is sufficiently high (controlled by `--min_depth`).
-* The highest count in the pileup is sufficiently higher than the second-highest count (controlled by `--min_ratio`).
+Polypolish will assess these conditions for each position in the pileup:
+1. There is one and only valid sequence. A valid sequence is defined as as sequence in the pileup which occurs more times than the valid threshold depth (controlled by `--min_depth` and `--fraction_valid`).
+2. Any other sequences are invalid. An invalid sequence occurs fewer times than the invalid threshold depth (controlled by `--fraction_invalid`).
+3. The read depth is sufficiently high (controlled by `--min_depth`).
+4. The one valid sequence differs from the assembly base.
+
+The possible outcomes are:
+* If all four conditions are true, that indicates an error in need of repair. Polypolish will change that position of the assembly to the pileup's valid sequence.
+* If conditions 1–3 are true but condition 4 is false,t hat 
+suggests,
+
+Conditions 1–3 ensure that there is one unambiguous sequence at the position in the pileup. If condition 4 is also true, then that position is 
 
 When all of those conditions are true, Polypolish will change that position of the assembly (the repair of an error).
 
