@@ -32,7 +32,7 @@ reference: AATTCGTGGACTTTTACTGTGCGACTACGACCATGCGTGTGCGAGGAACCTTAGACTGTCAG
 
 The words 'local' and 'realignment' can be ambiguous, so the term 'local realignment' might be a bit confusing:
 * Usually in the context of alignment, 'local' means not 'global' (e.g. Smith-Waterman vs Needleman-Wunsch). But in 'local realignment', 'local' refers to the fact that the realignment only aims to make small changes to each read's alignment in the same vicinity of the reference (i.e. locally).
-* 'Realignment' can also refer to the act of taking reads aligned to one reference genome and making them aligned to a different reference genome. E.g. human short reads might be aligned to GRCh37 but you need them to be aligned to GRCh38. This is a different kind of 'realignment' and not what we're talking about here.
+* 'Realignment' can also refer to the act of taking reads aligned to one reference genome and adjusting the alignments to a different reference genome. E.g. human short reads might be aligned to GRCh37 but you need them to be aligned to GRCh38. This is a different kind of 'realignment' and not what we're talking about here.
 
 You can read more about local realignment in these papers:
 * [Improved variant discovery through local re-alignment of short-read next-generation sequencing data using SRMA](https://genomebiology.biomedcentral.com/articles/10.1186/gb-2010-11-10-r99)
