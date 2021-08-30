@@ -94,13 +94,21 @@ FLAGS:
     -V, --version    Prints version information
 
 OPTIONS:
-        --debug <debug>                          Optional file to store per-base information for debugging purposes
-    -i, --fraction_invalid <fraction-invalid>    A base must make up less than this fraction of the read depth to be
-                                                 considered invalid [default: 0.2]
-    -v, --fraction_valid <fraction-valid>        A base must make up at least this fraction of the read depth to be
-                                                 considered valid [default: 0.5]
-    -m, --max_errors <max-errors>                Ignore alignments with more than this many mismatches and indels [default:
-                                                 10]
-    -d, --min_depth <min-depth>                  A base must occur at least this many times in the pileup to be considered
-                                                 valid [default: 5]
+        --debug <debug>
+            Optional file to store per-base information for debugging purposes
+
+    -i, --fraction_invalid <fraction-invalid>
+            A base must make up less than this fraction of the read depth to be considered
+            invalid [default: 0.2]
+
+    -v, --fraction_valid <fraction-valid>
+            A base must make up at least this fraction of the read depth to be considered
+            valid [default: 0.5]
+
+    -m, --max_errors <max-errors>
+            Ignore alignments with more than this many mismatches and indels [default: 10]
+
+    -d, --min_depth <min-depth>
+            A base must occur at least this many times in the pileup to be considered
+            valid [default: 5]
 ```
