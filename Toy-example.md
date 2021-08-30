@@ -51,14 +51,10 @@ Polypolish will assess these conditions for each position in the pileup:
 
 The possible outcomes are:
 * If all four conditions are true, that indicates an error in need of repair. Polypolish will change that position of the assembly to the pileup's valid sequence.
-* If conditions 1–3 are true but condition 4 is false,t hat 
-suggests,
+* If conditions 1–3 are true but condition 4 is false, that simply means that the pileup agrees with the assembly and no change is needed. This should be the outcome for most positions in the assembly.
+* If any of conditions 1–3 are false, then there something ambiguous about this position. In this case, Polypolish plays it safe and makes no change.
 
-Conditions 1–3 ensure that there is one unambiguous sequence at the position in the pileup. If condition 4 is also true, then that position is 
-
-When all of those conditions are true, Polypolish will change that position of the assembly (the repair of an error).
-
-In our example, changes occur at three positions:
+In our example, repairs occur at three positions:
 <p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/fixes.png" alt="fixes" width="90%"></p>
 
 These changes correspond to the three errors in the assembly, so the resulting genome is error free!
