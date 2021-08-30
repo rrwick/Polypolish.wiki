@@ -78,7 +78,7 @@ If you run `polypolish --help`, you will see this:
                    __/ || |                             
                   |___/ |_|                             
 
-Polypolish v0.4.2
+Polypolish v0.4.3
 short-read polishing of long-read assemblies
 github.com/rrwick/Polypolish
 
@@ -94,14 +94,13 @@ FLAGS:
     -V, --version    Prints version information
 
 OPTIONS:
-        --debug <debug>                  Optional file to store per-base information for debugging
-                                         purposes
-    -m, --max_errors <max-errors>        Ignore alignments with more than this many mismatches and
-                                         indels [default: 10]
-    -d, --min_depth <min-depth>          A base must occur at least this many times in the pileup to be
-                                         considered valid [default: 5]
-    -f, --min_fraction <min-fraction>    A base must make up at least this fraction of the read depth to
-                                         be considered valid [default: 0.5]
-    -r, --min_ratio <min-ratio>          A base will only be changed if the best option occurs this many
-                                         times more often than the second-best option [default: 2.0]
+        --debug <debug>                          Optional file to store per-base information for debugging purposes
+    -i, --fraction_invalid <fraction-invalid>    A base must make up less than this fraction of the read depth to be
+                                                 considered invalid [default: 0.2]
+    -v, --fraction_valid <fraction-valid>        A base must make up at least this fraction of the read depth to be
+                                                 considered valid [default: 0.5]
+    -m, --max_errors <max-errors>                Ignore alignments with more than this many mismatches and indels [default:
+                                                 10]
+    -d, --min_depth <min-depth>                  A base must occur at least this many times in the pileup to be considered
+                                                 valid [default: 5]
 ```
