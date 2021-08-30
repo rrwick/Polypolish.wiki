@@ -52,14 +52,14 @@ Polypolish will assess these conditions for each position in the pileup:
 The possible outcomes are:
 * If all four conditions are true, that indicates an error in need of repair. Polypolish will change that position of the assembly to the pileup's valid sequence.
 * If conditions 1–3 are true but condition 4 is false, that simply means that the pileup agrees with the assembly and no change is needed. This should be the outcome for most positions in the assembly.
-* If any of conditions 1–3 are false, then there something ambiguous about this position. In this case, Polypolish plays it safe and makes no change.
+* If any of conditions 1–3 are false, then there something unclear about this position: no valid sequence, multiple valid sequences, one or more sequences falling between validity and invalidity, or low read depth. In this case, Polypolish plays it safe and does not make a change.
 
 In our example, repairs occur at three positions:
 <p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/fixes.png" alt="fixes" width="90%"></p>
 
 These changes correspond to the three errors in the assembly, so the resulting genome is error free!
 
-For positions with no valid sequences (e.g. due to low read depth), Polypolish will make no changes. In our example, this has happened at a few positions, mostly at the start/end of the assembly. For positions with multiple valid read sequences, then Polypolish will make no changes because it doesn't know which of the alternatives to use. This hasn't occurred in our toy example here – it would be most common when the sequence has an inexact repeat. Since Polypolish only makes a change in unambiguous cases, it is unlikely to _introduce_ an error into the assembly genome. So you can be reasonably sure that the output of Polypolish is at least no worse than the input. It is a 'do no harm' polishing strategy (a term I'm borrowing from [this paper](https://www.biorxiv.org/content/10.1101/2021.07.02.450803v1)).
+Since Polypolish only makes a change in unambiguous cases, it is unlikely to _introduce_ an error into the assembly genome. So you can be reasonably sure that the output of Polypolish is at least no worse than the input. It is a 'do no harm' polishing strategy (a term I'm borrowing from [this paper](https://www.biorxiv.org/content/10.1101/2021.07.02.450803v1)).
 
 
 ## Debug output
