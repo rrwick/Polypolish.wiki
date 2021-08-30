@@ -117,7 +117,7 @@ Yes! [Bwa-mem2](https://github.com/bwa-mem2/bwa-mem2) is a faster implementation
 
 ## Can I use Bowtie2 instead of BWA-MEM?
 
-[Bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml) is another popular short-read aligner, and like BWA-MEM, it has an option (`-a`) to align each read to all possible locations. So yes, you can use it to generate alignments for Polypolish!
+[Bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml) is another popular short-read aligner, and like BWA-MEM, it has an option (`-a`) to align each read to all possible locations. So yes, you can use it to generate alignments for Polypolish.
 
 Example alignment commands with Bowtie2 might look something like this:
 ```bash
