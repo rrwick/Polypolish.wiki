@@ -8,6 +8,7 @@
 * [Can I use Bwa-mem2 instead of BWA-MEM?](#can-i-use-bwa-mem2-instead-of-bwa-mem)
 * [Can I use Bowtie2 instead of BWA-MEM?](#can-i-use-bowtie2-instead-of-bwa-mem)
 * [Should I run multiple rounds of Polypolish polishing?](#should-i-run-multiple-rounds-of-polypolish-polishing)
+* [Why does Polypolish only use end-to-end alignments?](#why-does-polypolish-only-use-end-to-end-alignments)
 
 
 
@@ -134,3 +135,29 @@ However, I used BWA-MEM when developing and testing Polypolish, and I've only br
 ## Should I run multiple rounds of Polypolish polishing?
 
 You probably don't need to bother – Polypolish doesn't usually make changes after the first polishing round. But since Polypolish is unlikely to introduce an error into your assembly, you're welcome to try! Just don't be surprised if subsequent rounds of Polypolish don't do anything.
+
+
+
+<br>
+
+## Why does Polypolish only use end-to-end alignments?
+
+You might have noticed that when loading alignments, Polypolish discards any which are not end-to-end. I.e. any alignments which are clipped on either end aren't included in the pileup. Here's an example from Polypolish output:
+```
+alignments_1.sam: 1,561,434 alignments from 1,405,200 reads
+alignments_2.sam: 1,561,193 alignments from 1,405,200 reads
+
+Filtering for high-quality end-to-end alignments:
+  3,082,475 alignments kept
+  40,152 alignments discarded
+```
+
+Assuming that your long-read assembly and your short reads came from the same genome (as they should), then I can think of three main reasons for clipped alignments. The first would be a significant structural error in the assembly, which Polypolish is not designed to fix (other polishing tools like [Pilon](https://github.com/broadinstitute/pilon) can do a better job with this kind of error). The second would be alignments at the start-end of a circular contig.
+
+The third cause of clipped alignments would be from reads which are partially in a repeat. For example, if a read was half in a two-copy repeat (the boundary of the repeat was in the middle of the read), then we might expect two alignments: one where the read fully aligned end-to-end in its true location and one where half the read was clipped in the alignment, like this:
+```
+alignments:           TCTTTATTATTA                      ------TTATTA
+assembly:   AGAGATTCGATCTTTATTATTATGCGGAATTCTGGTTGCCTCAAGGAAGCTTATTATGCGGAATAGAACCGTCCG
+                            |   repeat   |                    |   repeat   |
+```
+In cases like this, clipped alignments represent incorrectly placed reads, so Polypolish discards them. This helps to reduce extraneous bases in the pileup and should improve Polypolish's ability to fix errors near the ends of repeats.
