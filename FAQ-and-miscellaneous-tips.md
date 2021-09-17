@@ -9,6 +9,7 @@
 * [Can I use Bowtie2 instead of BWA-MEM?](#can-i-use-bowtie2-instead-of-bwa-mem)
 * [Should I run multiple rounds of Polypolish polishing?](#should-i-run-multiple-rounds-of-polypolish-polishing)
 * [Why does Polypolish only use end-to-end alignments?](#why-does-polypolish-only-use-end-to-end-alignments)
+* [Can Polypolish add/remove bases at the start/end of a sequence?](#can-polypolish-addremove-bases-at-the-startend-of-a-sequence)
 
 
 
@@ -161,3 +162,13 @@ assembly:   AGAGATTCGATCTTTATTATTATGCGGAATTCTGGTTGCCTCAAGGAAGCTTATTATGCGGAATAGAA
                             |   repeat   |                    |   repeat   |
 ```
 In cases like this, clipped alignments represent incorrectly placed reads, so Polypolish discards them. This helps to reduce extraneous bases in the pileup and should improve Polypolish's ability to fix errors near the ends of repeats.
+
+
+
+<br>
+
+## Can Polypolish add/remove bases at the start/end of a sequence?
+
+No, it cannot. Polypolish will only fix errors that are in the middle of your sequence, not errors right at the ends. For example, if your sequence was missing a few bases at its end, Polypolish will not add them back in. For a specific example, take a look at [this issue](https://github.com/rrwick/Polypolish/issues/1) where [Devon O'Rourke](https://github.com/devonorourke) set one up.
+
+Adding/removing bases at the start/end of a contig gets tricky for circular sequences, and most bacterial sequences are circular. So I would recommend that you fix up the ends of your contigs before polishing with Polypolish, e.g. use [Trycycler](https://github.com/rrwick/Trycycler) which gives clean circularisation for bacterial genomes.
