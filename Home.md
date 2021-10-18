@@ -29,3 +29,6 @@ Nothing about Polypolish is intrinsically specific to bacterial genomes – its 
 ## Where to begin?
 
 Check out the [[Software requirements]] and [[Installation]] pages to get Polypolish up and running. Then the [[How to run Polypolish]] page will show you how to use it.
+
+If you want to read more or need to cite Polypolish, here is its corresponding manuscript:
+[Wick RR, Holt KE. Polypolish: short-read polishing of long-read bacterial genome assemblies. bioRxiv. 2021. doi:10.1101/2021.10.14.464465.](https://doi.org/10.1101/2021.10.14.464465)
