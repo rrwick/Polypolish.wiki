@@ -3,6 +3,7 @@
 * [Polypolish performance](#polypolish-performance)
 * [Adjusting Polypolish options](#adjusting-polypolish-options)
 * [Does Polypolish work on eukaryote genomes?](#does-polypolish-work-on-eukaryote-genomes)
+* [Does Polypolish work on metagenomes?](#does-polypolish-work-on-metagenomes)
 * [Can I align my paired-end reads in a single BWA-MEM command?](#can-i-align-my-paired-end-reads-in-a-single-bwa-mem-command)
 * [Does the order of alignments in the SAM file matter?](#does-the-order-of-alignments-in-the-sam-file-matter)
 * [Can I use Bwa-mem2 instead of BWA-MEM?](#can-i-use-bwa-mem2-instead-of-bwa-mem)
@@ -64,6 +65,19 @@ In principle, it should work fine, i.e. nothing about Polypolish's algorithm is 
 To illustrate the problem, I'll use two bacterial genomes I have used with Polypolish: [_Bacillus subtilis_ NC_000964.3](https://www.ncbi.nlm.nih.gov/nuccore/NC_000964.3) and [_Bordetella pertussis_ NC_002929.2](https://www.ncbi.nlm.nih.gov/nuccore/NC_002929.2). About 2% of the _Bacillus_ genome is repetitive, and my 1.4 million reads for that genome result in 1.6 million alignments. Most reads only align to a single place, so there aren't that many more alignments than reads. The _Bordetella_ genome is a similar size, but it is 9% repetitive due to hundreds of copies of IS<em>481</em>. For that genome, 1.4 million reads result in a whopping 13.6 million alignments! Eukaryote genomes can be 50% or more repetitive, so I shudder to think how many alignments they might generate.
 
 If you do try Polypolish on a big genome, let me know how well (or not well) it worked.
+
+
+
+
+<br>
+
+## Does Polypolish work on metagenomes?
+
+Short answer: probably! While designed with isolates in mind, Polypolish is conservative (unlikely to introduce errors) and should for the most part work well on long-read metagenome assemblies too.
+
+I can, however, think of one particular case where Polypolish could introduce an error into a metagenome: when you've got a very similar sequence shared between a high-depth genome and a low-depth genome. E.g. genome A has 2000x read depth and genome B has 20x read depth, and both share some sequence at high identity. In that case, there's a risk that Polypolish could change the shared sequence in genome B to look like the shared sequence in genome A. I don't think it's a big risk, but keep it in mind. Therefore, in a metagenome that's been polished with Polypolish, the high-depth genomes may be more accurate than the low-depth genomes.
+
+It's also worth pointing out that Polypolish was made with _completed_ genome assemblies in mind: its input should ideally be one-contig-per-replicon. Some metagenome assemblies get pretty messy, especially when you have a mixture of closely-related genomes. I don't know how well Polypolish would perform on a highly-fragmented metagenome assembly, so interpret any results with caution.
 
 
 
