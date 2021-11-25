@@ -1,0 +1,1 @@
+Before running Polypolish, you can optionally run the `polypolish_insert_filter.py` script to exclude some alignments based on their insert size.
