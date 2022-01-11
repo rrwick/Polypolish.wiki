@@ -8,7 +8,7 @@ And here is the assembly which contains a deletion, turning the homopolymer into
 
 Polypolish aims to use short reads (which contain the correct 8×T homopolymer) to repair that deletion.
 
-Note that the deletion could be considered to occur anywhere in that homopolymer sequence – deleting any one of the 8 Ts would yield the same result. But since aligners tend to left-align indels (i.e. put indels in their leftmost position), it is appropriate to consider the deletion occuring on the left side of the homopolymer.
+Note that the deletion could be considered to occur anywhere in that homopolymer sequence – deleting any one of the 8 Ts would yield the same result. But since aligners tend to left-align indels (i.e. put indels in their leftmost position), it is appropriate to consider the deletion occurring on the left side of the homopolymer.
 
 
 ## Without alignment trimming
