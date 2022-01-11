@@ -79,7 +79,7 @@ You might wonder why the script doesn't simply exclude failed alignments from th
 ## Benefit
 
 
-<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/insert_size_filter/polypolish_v0.5.0.png" alt="Polish v0.4.3 vs v0.5.0" width="100%"></p>
+<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/insert_size_filter/polypolish_v0.4.3_vs_v0.5.0.png" alt="Polish v0.4.3 vs v0.5.0" width="100%"></p>
 
 
 
