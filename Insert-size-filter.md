@@ -64,10 +64,19 @@ Based on our expectations of insert size, we can assume that the first and last 
 
 ## How it works
 
-The first thing the script does is figure out the insert size distribution for this read set. It does this by looking exclusively at read pairs which have exactly one alignment per read. It will also automatically determine the [read orientation](https://gatk.broadinstitute.org/hc/en-us/articles/360035531792-Paired-end-or-mate-pair) (typically FR for paired-end reads) if it wasn't specified with the `--orientation` option. The script then sets a low threshold and a high threshold using the insert-size distribution. These will be set at the 0.1st and 99.9th percentiles by default but can be adjusted with the `--low` and `--high` options.
+The first thing the script does is figure out the insert size distribution for the read set. It does this by looking exclusively at read pairs which have exactly one alignment per read. It will also automatically determine the [read orientation](https://gatk.broadinstitute.org/hc/en-us/articles/360035531792-Paired-end-or-mate-pair) (typically FR for paired-end reads) if it wasn't specified with the `--orientation` option. The script then sets a low threshold and a high threshold using the insert-size distribution. These will be set at the 0.1st and 99.9th percentiles by default but can be adjusted with the `--low` and `--high` options. These thresholds now define what a 'good' insert size looks like: larger than the low threshold and smaller than the high threshold.
+
+The script then assesses each alignment using this logic:
+* If there are no pair alignments, it passes. I.e. if the script can't use read pairs to assess the alignment, it is kept.
+* If there is exactly one alignment for this read, it passes. I.e. the script is not going to throw out the only alignment for a read.
+* If there are multiple alignments for this read and at least one pair alignment, then the alignment passes if it makes a good pair (good insert size and correct orientation) with any of the pair alignments.
+
+Alignments that pass the filter are written unchanged to the output file. Alignments that fail the filter are written with a `ZP:Z:fail` [field](https://samtools.github.io/hts-specs/SAMtags.pdf). Polypolish will then know to ignore these alignments in its algorithm.
+
+You might wonder why the script doesn't simply exclude failed alignments from the output file. This is because BWA alignments only contain sequence for one alignment per read (the rest use `*` to save space), so excluding alignments in the output could lead to reads without sequence in the in output SAM file, which would cause Polypolish to crash.
 
 
 
+## Mate-pair read sets
 
-
-## Use with mate-pair read sets
+I haven't yet tried this script with [mate pair](https://sapac.illumina.com/science/technology/next-generation-sequencing/mate-pair-sequencing.html) read sets, because these are uncommon for bacterial genomes.
