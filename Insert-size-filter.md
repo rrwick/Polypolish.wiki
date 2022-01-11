@@ -52,13 +52,13 @@ Help:
 
 Insert size filtering aims to remove alignments which, based on read pairing, are unlikely to be correct.
 
-Consider this toy example, where read A_1 aligns to three locations and read A_2 (its pair) aligns to only one location:
-```
- read A_2:               TACTGTGCGACTACG----TGCGT
- read A_1:           CTTTTACTGTGCGACTACGT
-           ——————————————————————————————————————————————————————————————
-reference: GCATGGATACCGTGATTGTGGTCTAGACAAGTTTGCGGTGAGATATGAGGACGGACCCCACGTTTGCGCTGGTTGTATTTGGCGACCTTTGACACAACAGCCGGCAAAACCTGTTAACAGCACAGCTGGGCCG
-```
+Consider this toy example, where read A-1 aligns to three locations (because it's in a repeat) and read A-2 (its pair) aligns to only one location:
+
+<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/insert_size_filter/insert_size_filter_before.png" alt="insert size filter (before)" width="90%"></p>
+
+Based on our expectations of insert size, we can assume that the first and last alignment for read A-1 are spurious, and only the middle one should be kept:
+
+<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/insert_size_filter/insert_size_filter_after.png" alt="insert size filter (after)" width="90%"></p>
 
 
 ## How it works
