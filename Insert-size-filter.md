@@ -48,6 +48,18 @@ Help:
 ```
 
 
+## The goal
+
+Insert size filtering aims to remove alignments which, based on read pairing, are unlikely to be correct.
+
+Consider this toy example, where read A_1 aligns to three locations and read A_2 (its pair) aligns to only one location:
+```
+ read A_2:               TACTGTGCGACTACG----TGCGT
+ read A_1:           CTTTTACTGTGCGACTACGT
+           ——————————————————————————————————————————————————————————————
+reference: GCATGGATACCGTGATTGTGGTCTAGACAAGTTTGCGGTGAGATATGAGGACGGACCCCACGTTTGCGCTGGTTGTATTTGGCGACCTTTGACACAACAGCCGGCAAAACCTGTTAACAGCACAGCTGGGCCG
+```
+
 
 ## How it works
 
