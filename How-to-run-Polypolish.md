@@ -4,7 +4,8 @@
 bwa index draft.fasta
 bwa mem -t 16 -a draft.fasta reads_1.fastq.gz > alignments_1.sam
 bwa mem -t 16 -a draft.fasta reads_2.fastq.gz > alignments_2.sam
-polypolish draft.fasta alignments_1.sam alignments_2.sam > polished.fasta
+polypolish_insert_filter.py --in1 alignments_1.sam --in2 alignments_2.sam --out1 filtered_1.sam --out2 filtered_2.sam
+polypolish draft.fasta filtered_1.sam filtered_2.sam > polished.fasta
 ```
 
 
@@ -29,9 +30,14 @@ Important things to note here:
 * You have to align the two read files separately. I.e. don't align both read files with a single `bwa mem` command. This is because BWA's `-a` option doesn't work with paired-end alignment.
 * I used `-t 16` in these commands to align using 16 threads. Adjust this value as is appropriate for your system. This will only affect the speed performance (the alignments themselves are unaffected by thread count).
 
+You can then filter the alignments using [[Polypolish's insert size filter script|Insert-size-filter]]. This step is optional but recommended:
+```bash
+polypolish_insert_filter.py --in1 alignments_1.sam --in2 alignments_2.sam --out1 filtered_1.sam --out2 filtered_2.sam
+```
+
 Then give the draft genome and the alignments to Polypolish. It will output information to stderr and the polished assembly to stdout, so redirect its output to a file:
 ```bash
-polypolish draft.fasta alignments_1.sam alignments_2.sam > polished.fasta
+polypolish draft.fasta filtered_1.sam filtered_2.sam > polished.fasta
 ```
 
 
@@ -51,7 +57,9 @@ bwa mem -t 16 -a draft.fasta reads_a_1.fastq.gz > alignments_a_1.sam
 bwa mem -t 16 -a draft.fasta reads_a_2.fastq.gz > alignments_a_2.sam
 bwa mem -t 16 -a draft.fasta reads_b_1.fastq.gz > alignments_b_1.sam
 bwa mem -t 16 -a draft.fasta reads_b_2.fastq.gz > alignments_b_2.sam
-polypolish draft.fasta alignments_*.sam > polished.fasta
+polypolish_insert_filter.py --in1 alignments_a_1.sam --in2 alignments_a_2.sam --out1 filtered_a_1.sam --out2 filtered_a_2.sam
+polypolish_insert_filter.py --in1 alignments_b_1.sam --in2 alignments_b_2.sam --out1 filtered_b_1.sam --out2 filtered_b_2.sam
+polypolish draft.fasta filtered_*.sam > polished.fasta
 ```
 
 
@@ -78,7 +86,7 @@ If you run `polypolish --help`, you will see this:
                    __/ || |                             
                   |___/ |_|                             
 
-Polypolish v0.4.3
+Polypolish v0.5.0
 short-read polishing of long-read assemblies
 github.com/rrwick/Polypolish
 
