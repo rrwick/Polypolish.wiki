@@ -1,1 +1,53 @@
-Before running Polypolish, you can optionally run the `polypolish_insert_filter.py` script to exclude some alignments based on their insert size.
+Before running Polypolish, you can optionally run the `polypolish_insert_filter.py` script to exclude some alignments based on their insert size. This should reduce the number of excessive alignments, particularly near the edges of repeat sequences, improving Polypolish's performance in those regions.
+
+
+
+## Requirements
+
+The `polypolish_insert_filter.py` script is written entirely in Python, so all you need is a modern version of Python (3.6 or later) to run it. It also works with [PyPy](https://www.pypy.org/) which can give a speed boost over regular Python.
+
+
+
+## Usage
+
+Basic usage:
+```bash
+polypolish_insert_filter.py --in1 alignments_1.sam --in2 alignments_2.sam --out1 filtered_1.sam --out2 filtered_2.sam
+```
+
+Full help text:
+```
+  _____        _                       _  _       _     
+ |  __ \      | |                     | |(_)     | |    
+ | |__) |___  | | _   _  _ __    ___  | | _  ___ | |__  
+ |  ___// _ \ | || | | || '_ \  / _ \ | || |/ __|| '_ \ 
+ | |   | (_) || || |_| || |_) || (_) || || |\__ \| | | |
+ |_|    \___/ |_| \__, || .__/  \___/ |_||_||___/|_| |_|
+                   __/ || |                             
+                  |___/ |_|                             
+
+Polypolish insert size alignment filter v0.5.0
+github.com/rrwick/Polypolish
+
+Inputs:
+  --in1 IN1                         Input SAM file (first read in pairs)
+  --in2 IN2                         Input SAM file (first second in pairs)
+
+Outputs:
+  --out1 OUT1                       Output SAM file (first read in pairs)
+  --out2 OUT2                       Output SAM file (first second in pairs)
+
+Settings:
+  --orientation {fr,rf,ff,rr,auto}  Expected pair orientation (default: determine automatically)
+  --low LOW                         Low percentile threshold (default: 0.1)
+  --high HIGH                       High percentile threshold (default: 99.9)
+
+Help:
+  -h, --help                        Show this help message and exit
+  --version                         Show program's version number and exit
+```
+
+
+
+## How it works
+
