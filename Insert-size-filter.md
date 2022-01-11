@@ -4,7 +4,7 @@ Before running Polypolish, you can optionally run the `polypolish_insert_filter.
 
 ## Requirements
 
-The `polypolish_insert_filter.py` script is written entirely in Python, so all you need is a modern version of Python (3.6 or later) to run it. It also works with [PyPy](https://www.pypy.org/) which can give a speed boost over regular Python.
+The `polypolish_insert_filter.py` script is stand-alone and written entirely in Python, so all you need is a modern version of Python (3.6 or later) to run it. It also works with [PyPy](https://www.pypy.org/) which can give a speed boost over regular Python.
 
 
 
