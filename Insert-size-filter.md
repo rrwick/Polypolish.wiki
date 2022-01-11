@@ -83,6 +83,8 @@ You might wonder why the script doesn't simply exclude failed alignments from th
 
 This figure compares Polypolish v0.4.3 (no insert size alignment filter) with Polypolish v0.5.0 (with insert size alignment filter) using the data from the [Polypolish manuscript](https://doi.org/10.1101/2021.10.14.464465). Results are shown for Polypolish alone and Polypolish+POLCA (the combination recommended in the manuscript) using both simulated reads (A) and real reads (B), following the same methods used in the manuscript.
 
+The difference is small but positive: for every assembly, Polypolish v0.5.0 produced an equivalent or more accurate sequence than Polypolish v0.4.3.
+
 
 
 ## Mate-pair read sets
