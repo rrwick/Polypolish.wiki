@@ -71,12 +71,12 @@ The script then assesses each alignment using this logic:
 * If there is exactly one alignment for this read, it passes. I.e. the script is not going to throw out the only alignment for a read.
 * If there are multiple alignments for this read and at least one pair alignment, then the alignment passes if it makes a good pair (good insert size and correct orientation) with any of the pair alignments.
 
-Alignments that pass the filter are written unchanged to the output file. Alignments that fail the filter are written with a `ZP:Z:fail` [field](https://samtools.github.io/hts-specs/SAMtags.pdf). Polypolish will then know to ignore these alignments in its algorithm.
+Alignments that pass the filter are written unchanged to the output file. Alignments that fail the filter are written with a `ZP:Z:fail` [field](https://samtools.github.io/hts-specs/SAMtags.pdf). Polypolish will then know to ignore these alignments in its algorithm. Incidentally, you can use this tag yourself if you want to write other alignment filters to run before Polypolish.
 
-You might wonder why the script doesn't simply exclude failed alignments from the output file. This is because BWA alignments only contain sequence for one alignment per read (the rest use `*` to save space), so excluding alignments in the output could lead to reads without sequence in the in output SAM file, which would cause Polypolish to crash.
+You might wonder why the script doesn't simply exclude failed alignments from the output file. This is because BWA alignments only contain sequence for one alignment per read (the rest use `*` to save space), so excluding alignments could lead to reads without sequence in the output SAM file, which would cause Polypolish to crash.
 
 
 
 ## Mate-pair read sets
 
-I haven't yet tried this script with [mate pair](https://sapac.illumina.com/science/technology/next-generation-sequencing/mate-pair-sequencing.html) read sets, because these are uncommon for bacterial genomes.
+I haven't yet tried this script with [mate-pair](https://sapac.illumina.com/science/technology/next-generation-sequencing/mate-pair-sequencing.html) read sets, because these are uncommon for bacterial genomes. However, insert size filtering should work especially well with mate-pair reads. Larger insert sizes increase the chance that at least one read each pair has a unique alignment (i.e. decrease the chance that both reads in a pair fall in a repeat). Since mate-pair libraries can have multi-kilobase insert sizes, they should provide a lot of alignment-culling power to the `polypolish_insert_filter.py` script.
