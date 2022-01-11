@@ -54,11 +54,11 @@ Insert size filtering aims to remove alignments which, based on read pairing, ar
 
 Consider this toy example, where read A-1 aligns to three locations (because it's in a repeat) and read A-2 (its pair) aligns to only one location:
 
-<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/insert_size_filter/insert_size_filter_before.png" alt="insert size filter (before)" width="90%"></p>
+<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/insert_size_filter/insert_size_filter_before.png" alt="insert size filter (before)" width="80%"></p>
 
 Based on our expectations of insert size, we can assume that the first and last alignment for read A-1 are spurious, and only the middle one should be kept:
 
-<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/insert_size_filter/insert_size_filter_after.png" alt="insert size filter (after)" width="90%"></p>
+<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/insert_size_filter/insert_size_filter_after.png" alt="insert size filter (after)" width="80%"></p>
 
 
 
@@ -74,6 +74,12 @@ The script then assesses each alignment using this logic:
 Alignments that pass the filter are written unchanged to the output file. Alignments that fail the filter are written with a `ZP:Z:fail` [field](https://samtools.github.io/hts-specs/SAMtags.pdf). Polypolish will then know to ignore these alignments in its algorithm. Incidentally, you can use this tag yourself if you want to write other alignment filters to run before Polypolish.
 
 You might wonder why the script doesn't simply exclude failed alignments from the output file. This is because BWA alignments only contain sequence for one alignment per read (the rest use `*` to save space), so excluding alignments could lead to reads without sequence in the output SAM file, which would cause Polypolish to crash.
+
+
+## Benefit
+
+
+<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/insert_size_filter/polypolish_v0.5.0.png" alt="Polish v0.4.3 vs v0.5.0" width="100%"></p>
 
 
 
