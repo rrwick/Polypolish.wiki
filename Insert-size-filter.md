@@ -61,5 +61,13 @@ Based on our expectations of insert size, we can assume that the first and last 
 <p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/insert_size_filter/insert_size_filter_after.png" alt="insert size filter (after)" width="90%"></p>
 
 
+
 ## How it works
 
+The first thing the script does is figure out the insert size distribution for this read set. It does this by looking exclusively at read pairs which have exactly one alignment per read. It will also automatically determine the [read orientation](https://gatk.broadinstitute.org/hc/en-us/articles/360035531792-Paired-end-or-mate-pair) (typically FR for paired-end reads) if it wasn't specified with the `--orientation` option. The script then sets a low threshold and a high threshold using the insert-size distribution. These will be set at the 0.1st and 99.9th percentiles by default but can be adjusted with the `--low` and `--high` options.
+
+
+
+
+
+## Use with mate-pair read sets
