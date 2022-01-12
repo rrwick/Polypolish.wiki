@@ -89,7 +89,7 @@ The difference is small but positive: for every assembly, Polypolish v0.5.0 prod
 
 ## Mate-pair read sets
 
-I haven't yet tried this script with [mate-pair](https://sapac.illumina.com/science/technology/next-generation-sequencing/mate-pair-sequencing.html) read sets, because these are uncommon for bacterial genomes. However, insert size filtering should work especially well with mate-pair reads. Larger insert sizes increase the chance that at least one read each pair has a unique alignment (i.e. decrease the chance that both reads in a pair fall in a repeat). Since mate-pair libraries can have multi-kilobase insert sizes, they should provide a lot of alignment-culling power to the `polypolish_insert_filter.py` script.
+I haven't yet tried this script with [mate-pair](https://sapac.illumina.com/science/technology/next-generation-sequencing/mate-pair-sequencing.html) read sets, because these are uncommon for bacterial genomes. However, insert size filtering should work especially well with mate-pair reads. A large insert size increases the chance that at least one read in each pair has a unique alignment (i.e. decreases the chance that both reads in a pair fall in a repeat). Since mate-pair libraries can have multi-kilobase insert sizes, they should provide a lot of alignment-culling power to the `polypolish_insert_filter.py` script.
 
 
 
