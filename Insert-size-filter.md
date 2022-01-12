@@ -95,7 +95,7 @@ I haven't yet tried this script with [mate-pair](https://sapac.illumina.com/scie
 
 ## Speed boost
 
-Since the `polypolish_insert_filter.py` script is pure Python, you might be able to get a speed boost using [PyPy](https://www.pypy.org/) or  [Cython](https://cython.org). I tried both approaches and only got a small improvement (if any), but your milage may vary.
+Since the `polypolish_insert_filter.py` script is pure Python, you might be able to get a speed boost using [PyPy](https://www.pypy.org/) or  [Cython](https://cython.org). I tried both approaches and only got a modest improvement, but your milage may vary.
 
 You can run the script with PyPy like this:
 ```bash
@@ -107,7 +107,7 @@ Or if you have installed the script to somewhere in your PATH, change the first 
 #!/usr/bin/env pypy3
 ```
 
-Here are instructions (based on [this Stack Overflow question](https://stackoverflow.com/questions/22507592/making-an-executable-in-cython)) to compile the script to an executable binary with Cython. You'll need to change the directory paths and Python version to whatever is appropriate for your system:
+Here are instructions (based on [this Stack Overflow question](https://stackoverflow.com/questions/22507592/making-an-executable-in-cython)) to compile the script to an executable binary with Cython. I'd also recommend doing the compilation in the repo's [`scripts`](https://github.com/rrwick/Polypolish/tree/main/scripts) directory to take advantage of the [Cython pxd file](https://cython.readthedocs.io/en/latest/src/tutorial/pure.html#augmenting-pxd) which will result in a faster executable. You'll also need to change the directory paths and Python version to whatever is appropriate for your system:
 ```bash
 # Directory containing Python.h file:
 INCLUDE_DIR=/opt/homebrew/Cellar/python@3.9/3.9.9/Frameworks/Python.framework/Versions/3.9/include/python3.9
