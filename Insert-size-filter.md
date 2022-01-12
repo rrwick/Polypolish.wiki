@@ -95,7 +95,7 @@ I haven't yet tried this script with [mate-pair](https://sapac.illumina.com/scie
 
 ## Speed boost
 
-Since the `polypolish_insert_filter.py` script is pure Python, you might be able to get a speed boost using [PyPy](https://www.pypy.org/) or  [Cython](https://cython.org). I tried both approaches and only got a small improvement, but you're welcome to try for yourself.
+Since the `polypolish_insert_filter.py` script is pure Python, you might be able to get a speed boost using [PyPy](https://www.pypy.org/) or  [Cython](https://cython.org). I tried both approaches and only got a small improvement (if any), but your milage may vary.
 
 You can run the script with PyPy like this:
 ```bash
