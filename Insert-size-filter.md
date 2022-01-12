@@ -8,41 +8,6 @@ The `polypolish_insert_filter.py` script is stand-alone and written entirely in 
 
 
 
-## Speed boost
-
-#### PyPy
-
-The `polypolish_insert_filter.py` script works with [PyPy](https://www.pypy.org/) which can give a speed boost over regular Python. You can run it like this:
-```bash
-pypy3 polypolish_insert_filter.py
-```
-Or if you have installed the script to somewhere in your PATH, change the first line in the file to look like this:
-```
-#!/usr/bin/env pypy3
-```
-
-#### Cython
-
-https://stackoverflow.com/questions/22507592/making-an-executable-in-cython
-
-```bash
-# Directory containing Python.h file:
-INCLUDE_DIR=/opt/homebrew/Cellar/python@3.9/3.9.9/Frameworks/Python.framework/Versions/3.9/include/python3.9
-
-# Directory containing libpython*.so or libpython*.dylib file:
-LIBRARY_DIR=/opt/homebrew/Cellar/python@3.9/3.9.9/Frameworks/Python.framework/Versions/3.9/lib/python3.9/config-3.9-darwin
-
-# Name of Python library in LIBRARY_DIR (not including 'lib' at start or file extension):
-LIBRARY_NAME=python3.9
-
-cython -3 --embed polypolish_insert_filter.py
-gcc polypolish_insert_filter.c -I"$INCLUDE_DIR" -L"$LIBRARY_DIR" -l"$LIBRARY_NAME" -o polypolish_insert_filter
-rm polypolish_insert_filter.c
-```
-
-
-
-
 ## Usage
 
 Basic usage:
@@ -125,3 +90,38 @@ The difference is small but positive: for every assembly, Polypolish v0.5.0 prod
 ## Mate-pair read sets
 
 I haven't yet tried this script with [mate-pair](https://sapac.illumina.com/science/technology/next-generation-sequencing/mate-pair-sequencing.html) read sets, because these are uncommon for bacterial genomes. However, insert size filtering should work especially well with mate-pair reads. Larger insert sizes increase the chance that at least one read each pair has a unique alignment (i.e. decrease the chance that both reads in a pair fall in a repeat). Since mate-pair libraries can have multi-kilobase insert sizes, they should provide a lot of alignment-culling power to the `polypolish_insert_filter.py` script.
+
+
+
+## Speed boost
+
+Since the `polypolish_insert_filter.py` script is pure Python, you might be able to get a speed boost using [PyPy](https://www.pypy.org/) or  [Cython](https://cython.org). I tried both approaches and only got a small improvement, but you're welcome to try for yourself.
+
+You can run the script with PyPy like this:
+```bash
+pypy3 polypolish_insert_filter.py
+```
+
+Or if you have installed the script to somewhere in your PATH, change the first line in the file to look like this:
+```
+#!/usr/bin/env pypy3
+```
+
+Here are instructions (based on [this Stack Overflow question](https://stackoverflow.com/questions/22507592/making-an-executable-in-cython)) to compile the script to an executable binary with Cython. You'll need to change the directory paths and Python version to whatever is appropriate for your system:
+```bash
+# Directory containing Python.h file:
+INCLUDE_DIR=/opt/homebrew/Cellar/python@3.9/3.9.9/Frameworks/Python.framework/Versions/3.9/include/python3.9
+
+# Directory containing libpython*.so or libpython*.dylib file:
+LIBRARY_DIR=/opt/homebrew/Cellar/python@3.9/3.9.9/Frameworks/Python.framework/Versions/3.9/lib/python3.9/config-3.9-darwin
+
+# Name of Python library in LIBRARY_DIR (not including 'lib' at start or file extension):
+LIBRARY_NAME=python3.9
+
+cython -3 --embed polypolish_insert_filter.py
+gcc polypolish_insert_filter.c -I"$INCLUDE_DIR" -L"$LIBRARY_DIR" -l"$LIBRARY_NAME" -o polypolish_insert_filter
+rm polypolish_insert_filter.c
+```
+
+If this completes successfully, you should have an executable file named `polypolish_insert_filter`.
+
