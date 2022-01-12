@@ -2,9 +2,44 @@ Before running Polypolish, you can optionally run the `polypolish_insert_filter.
 
 
 
-## Requirements
+## Requirements and installation
 
-The `polypolish_insert_filter.py` script is stand-alone and written entirely in Python, so all you need is a modern version of Python (3.6 or later) to run it. It also works with [PyPy](https://www.pypy.org/) which can give a speed boost over regular Python.
+The `polypolish_insert_filter.py` script is stand-alone and written entirely in Python, so all you need is a modern version of Python (3.6 or later) to run it. You can copy it to a directory in your `PATH` variable (e.g. `/usr/local/bin/` or `~/.local/bin/`) or include the full path when you run it.
+
+
+
+## Speed boost
+
+#### PyPy
+
+The `polypolish_insert_filter.py` script works with [PyPy](https://www.pypy.org/) which can give a speed boost over regular Python. You can run it like this:
+```bash
+pypy3 polypolish_insert_filter.py
+```
+Or if you have installed the script to somewhere in your PATH, change the first line in the file to look like this:
+```
+#!/usr/bin/env pypy3
+```
+
+#### Cython
+
+https://stackoverflow.com/questions/22507592/making-an-executable-in-cython
+
+```bash
+# Directory containing Python.h file:
+INCLUDE_DIR=/opt/homebrew/Cellar/python@3.9/3.9.9/Frameworks/Python.framework/Versions/3.9/include/python3.9
+
+# Directory containing libpython*.so or libpython*.dylib file:
+LIBRARY_DIR=/opt/homebrew/Cellar/python@3.9/3.9.9/Frameworks/Python.framework/Versions/3.9/lib/python3.9/config-3.9-darwin
+
+# Name of Python library in LIBRARY_DIR (not including 'lib' at start or file extension):
+LIBRARY_NAME=python3.9
+
+cython -3 --embed polypolish_insert_filter.py
+gcc polypolish_insert_filter.c -I"$INCLUDE_DIR" -L"$LIBRARY_DIR" -l"$LIBRARY_NAME" -o polypolish_insert_filter
+rm polypolish_insert_filter.c
+```
+
 
 
 
