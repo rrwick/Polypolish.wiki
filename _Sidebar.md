@@ -6,5 +6,6 @@
   * [[Toy example]]
   * [[Alignment trimming]]
   * [[Insert size filter]]
+  * [[Manual inspection of results]]
   * [[Local realignment]]
 * [[FAQ and miscellaneous tips]]
