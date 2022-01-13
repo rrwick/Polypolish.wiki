@@ -1,5 +1,7 @@
 The `polypolish_human_readable.py` script (in the repo's [`scripts`](https://github.com/rrwick/Polypolish/tree/main/scripts) directory) can help you to manually inspect polishing results.
 
+It takes two assemblies (e.g. pre-polishing and post-polishing), aligns them and then produces an output showing regions of the alignment where there are differences. It works to compare any two assemblies (i.e. they doesn't have to be pre/post Polypolish) as long as the two assemblies have the same contigs in the same order.
+
 
 
 ## Requirements and installation
@@ -46,3 +48,37 @@ Help:
   -h, --help         Show this help message and exit
   --version          Show program's version number and exit
 ```
+
+
+
+## Sample output
+
+```
+before_polishing 1193-1222: GGTTTGTAGCAAAAA-CTAAGCCCACCAAGA
+ after_polishing 1193-1223: GGTTTGTAGCAAAAAACTAAGCCCACCAAGA
+                                           *               
+
+before_polishing 1247-1276: TTTTTTATTCAAAAA-GAAAGCCCTCTTCAA
+ after_polishing 1248-1278: TTTTTTATTCAAAAAAGAAAGCCCTCTTCAA
+                                           *               
+
+before_polishing 1650-1679: AATAAAGTCTTTTTT-GTTCTCTCTATTAAA
+ after_polishing 1652-1682: AATAAAGTCTTTTTTTGTTCTCTCTATTAAA
+                                           *               
+
+before_polishing 1733-1979: AAAGTACGAAGGATTTTATTCTGCATAAGATCATGATTGACCATGTTTAGGATGGAAGATGACAGAGTCATATGTAAACAAAGAAGAAATCATCTCTTTAGCAAAGAATGCTGCATTGGAGTTGGAAGATGCCCACGTGGAAGAGTTCGTAACATCTATGAATGACGTCATTGCTTTAATGCAGGAAGTAATCGCGATAGATATTTCGGATATCATTCTTGAAGCTACAGTGCATCATTTCGTTGGT
+ after_polishing 1736-1828: AAAGTACGAAGGATT--ATT--GC-T----T--T-A---A---TG-----------------CAG-G--A-A-GTAA------------TC---------GC---GA-T-----A--G-A-T---A---T-------T-------T-CG----------GA-T-A--TCATT-CTT----G-A--A-G----C----TA-------C--A----------G----T---G--CATCATTTCGTTGGT
+                                           **   **  * **** ** * *** ***  *****************   * ** * *    ************  *********  ***  * ***** ** * * *** *** ******* ******* *  **********  * * **     *   **** * ** * **** ****  ******* ** ********** **** *** **               
+
+before_polishing 3787-3816: TGCGCTGTAGAGGGG-ATGTCGCTTTATTTA
+ after_polishing 3635-3665: TGCGCTGTAGAGGGGGATGTCGCTTTATTTA
+                                           *                   
+
+before_polishing 6434-6463: AGAGGAGGAACGGGG-AGCTTGGCAGCCGCT
+ after_polishing 6284-6314: AGAGGAGGAACGGGGGAGCTTGGCAGCCGCT
+                                           *               
+```
+
+As you can see, most of the regions of difference in this example are single changes in homopolymer length – exactly the sort of change one would expect to see after polishing a long-read assembly with short reads.
+
+However, one region (position 1733-1979 in the before-polishing sequence) contains far more differences. This could indicate that something was terribly wrong with the before-polishing sequence in that region, or maybe that something has gone terribly wrong with the polishing. E.g. maybe the long reads used to generate the assembly and the short reads used to polish disagree at that locus. Either way, it's a region of interest and the sort of thing this human-readable file can let you identify!
