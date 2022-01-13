@@ -4,7 +4,7 @@ Before running Polypolish, you can optionally run the `polypolish_insert_filter.
 
 ## Requirements and installation
 
-The `polypolish_insert_filter.py` script is stand-alone and written entirely in Python, so all you need is a modern version of Python (3.6 or later) to run it. You can copy it to a directory in your `PATH` variable (e.g. `/usr/local/bin/` or `~/.local/bin/`).
+The `polypolish_insert_filter.py` script is stand-alone and written entirely in Python, so all you need is a modern version of Python (3.6 or later) to run it. You can copy it to a directory in your `PATH` variable (e.g. `/usr/local/bin/` or `~/.local/bin/`) for more convenient use.
 
 
 
