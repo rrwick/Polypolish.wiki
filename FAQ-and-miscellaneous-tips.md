@@ -58,13 +58,11 @@ See the [[Toy example]] page for a deeper explanation of how these options work.
 
 ## Does Polypolish work on eukaryote genomes?
 
-Maybe - I've only ever used it on bacterial genomes myself 😅
+Polypolish was designed with bacterial genomes in mind, but it should also work on small haploid eukaryote genomes. It's probably not appropriate for large and/or diploid eukaryote genomes. Nothing about Polypolish's algorithm is in principle tuned to bacterial genomes. However, Polypolish requires that you align each short read to all possible locations, and for a repeat-rich eukaryote genome, this could result in a _lot_ of alignments. So there may be practical limitations.
 
-In principle, it should work fine, i.e. nothing about Polypolish's algorithm is tuned to bacterial genomes. However, Polypolish requires that you align each short read to all possible locations, and for a repeat-rich eukaryote genome, this could result in a _lot_ of alignments. So there may be practical limitations.
+To illustrate the problem, consider two bacterial genomes I have used with Polypolish: [_Bacillus subtilis_ NC_000964.3](https://www.ncbi.nlm.nih.gov/nuccore/NC_000964.3) and [_Bordetella pertussis_ NC_002929.2](https://www.ncbi.nlm.nih.gov/nuccore/NC_002929.2). About 2% of the _Bacillus_ genome is repetitive, and my 1.4 million reads for that genome result in 1.6 million alignments. Most reads only align to a single place, so there aren't that many more alignments than reads. The _Bordetella_ genome is a similar size, but it is 9% repetitive due to hundreds of copies of IS<em>481</em>. For that genome, 1.4 million reads result in a whopping 13.6 million alignments! Eukaryote genomes can be 50% or more repetitive, so I shudder to think how many alignments they might generate.
 
-To illustrate the problem, I'll use two bacterial genomes I have used with Polypolish: [_Bacillus subtilis_ NC_000964.3](https://www.ncbi.nlm.nih.gov/nuccore/NC_000964.3) and [_Bordetella pertussis_ NC_002929.2](https://www.ncbi.nlm.nih.gov/nuccore/NC_002929.2). About 2% of the _Bacillus_ genome is repetitive, and my 1.4 million reads for that genome result in 1.6 million alignments. Most reads only align to a single place, so there aren't that many more alignments than reads. The _Bordetella_ genome is a similar size, but it is 9% repetitive due to hundreds of copies of IS<em>481</em>. For that genome, 1.4 million reads result in a whopping 13.6 million alignments! Eukaryote genomes can be 50% or more repetitive, so I shudder to think how many alignments they might generate.
-
-If you do try Polypolish on a big genome, let me know how well (or not well) it worked.
+I've successfully tried Polypolish on a _Drosophila_ genome, but it was pretty slow (took ~6 hours).  If you do try Polypolish on a bigger genome, let me know how well (or not well) it worked.
 
 
 
