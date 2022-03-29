@@ -24,3 +24,9 @@ cargo build --release
 ```
 
 You'll find the freshly built executable in `target/release/polypolish`, which you can then move to an appropriate location that's in your `PATH` variable. The [[insert size filter]] script in `scripts/polypolish_insert_filter.py` should be copied there as well.
+
+
+
+## Other installation methods
+
+Polypolish is also on [Bioconda](https://bioconda.github.io/recipes/polypolish/README.html) and [Docker Hub](https://hub.docker.com/r/maximebranger/polypolish). However, these were set up by other developers and I haven't used them, so I can't personally vouch for those methods.
