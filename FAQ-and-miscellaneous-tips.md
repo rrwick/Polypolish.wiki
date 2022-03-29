@@ -11,6 +11,7 @@
 * [Should I run multiple rounds of Polypolish polishing?](#should-i-run-multiple-rounds-of-polypolish-polishing)
 * [Why does Polypolish only use end-to-end alignments?](#why-does-polypolish-only-use-end-to-end-alignments)
 * [Can Polypolish add/remove bases at the start/end of a sequence?](#can-polypolish-addremove-bases-at-the-startend-of-a-sequence)
+* [Can I prevent Polypolish from changing contig names?](#can-i-prevent-polypolish-from-changing-contig-names)
 
 
 
@@ -184,3 +185,16 @@ In cases like this, clipped alignments represent incorrectly placed reads, so Po
 No, it cannot. Polypolish will only fix errors that are in the middle of your sequence, not errors right at the ends. For example, if your sequence was missing a few bases at its end, Polypolish will not add them back in. For a specific example, take a look at [this issue](https://github.com/rrwick/Polypolish/issues/1) where [Devon O'Rourke](https://github.com/devonorourke) set one up.
 
 Adding/removing bases at the start/end of a contig gets tricky for circular sequences, and most bacterial sequences are circular. So I would recommend that you fix up the ends of your contigs before polishing with Polypolish, e.g. use [Trycycler](https://github.com/rrwick/Trycycler) which gives clean circularisation for bacterial genomes.
+
+
+
+<br>
+
+## Can I prevent Polypolish from changing contig names?
+
+By default, Polypolish adds `_polypolish` to contig names. For example, if an input contig was named `contig_8`, the corresponding output contig will be named `contig_8_polypolish`.
+
+If you'd prefer that the output contigs have the same names as the input contigs (see [issue #7](https://github.com/rrwick/Polypolish/issues/7)), I'd suggest running Polypolish through [sed](https://www.gnu.org/software/sed/manual/sed.html) like this:
+```bash
+polypolish draft.fasta alignments_1.sam alignments_2.sam | sed 's/_polypolish//' > polished.fasta
+```
