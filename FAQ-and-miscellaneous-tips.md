@@ -136,6 +136,7 @@ Yes! [Bwa-mem2](https://github.com/bwa-mem2/bwa-mem2) is a faster implementation
 
 Example alignment commands with Bowtie2 might look something like this:
 ```bash
+bowtie2-build draft.fasta draft.fasta
 bowtie2 -a -p 16 -x draft.fasta -U reads_1.fastq.gz > alignments_1.sam
 bowtie2 -a -p 16 -x draft.fasta -U reads_2.fastq.gz > alignments_2.sam
 ```
