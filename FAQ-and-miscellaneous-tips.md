@@ -132,7 +132,7 @@ Yes! [Bwa-mem2](https://github.com/bwa-mem2/bwa-mem2) is a faster implementation
 
 ## Can I use Bowtie2 instead of BWA-MEM?
 
-[Bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml) is another popular short-read aligner, and like BWA-MEM, it has an option (`-a`) to align each read to all possible locations. So yes, you can use it to generate alignments for Polypolish.
+[Bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml) is another popular short-read aligner, and like BWA-MEM, it has an option (`-a`) to align each read to all possible locations. So yes, you can use it to generate alignments for Polypolish. However, I used BWA-MEM when developing and testing Polypolish, and I've only briefly tried using Bowtie2. So BWA-MEM is probably the safer choice.
 
 Example alignment commands with Bowtie2 might look something like this:
 ```bash
@@ -141,7 +141,11 @@ bowtie2 -a -p 16 -x draft.fasta -U reads_1.fastq.gz > alignments_1.sam
 bowtie2 -a -p 16 -x draft.fasta -U reads_2.fastq.gz > alignments_2.sam
 ```
 
-However, I used BWA-MEM when developing and testing Polypolish, and I've only briefly tried using Bowtie2. So BWA-MEM is probably the safer choice.
+Paired-end reads usually have suffixes on read names (`/1` and `/2`). BWA-MEM removes these when making the SAM file (so first-in-pair and second-in-pair reads have the same name) but Bowtie2 does not. So in order to use [[Polypolish's insert filter|Insert-size-filter]], you may have to remove these suffixes like this:
+```bash
+sed -i 's|/1\t|\t|' alignments_1.sam
+sed -i 's|/2\t|\t|' alignments_2.sam
+```
 
 
 
