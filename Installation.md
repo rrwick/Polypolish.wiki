@@ -4,7 +4,7 @@ Polypolish compiles to a single executable binary (called `polypolish`), which m
 
 Each [release of Polypolish](https://github.com/rrwick/Polypolish/releases) contains a pre-built binary for common operating systems (e.g. macOS, Ubuntu and CentOS). If you use one of these OSs, you can download the appropriate binary for your system and put the `polypolish` file (and the [[insert size filter]] script named `polypolish_insert_filter.py`) in a directory that's in your `PATH` variable, e.g. `/usr/local/bin/` or `~/.local/bin/`.
 
-Alternatively, you don't need to install Polypolish at all. Instead, you can just run it from wherever the `polypolish` executable happens to be, lie this: `/some/path/to/polypolish --help`.
+Alternatively, you don't need to install Polypolish at all. Instead, you can just run it from wherever the `polypolish` executable happens to be, like this: `/some/path/to/polypolish --help`.
 
 
 
