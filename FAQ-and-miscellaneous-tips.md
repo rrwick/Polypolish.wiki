@@ -212,6 +212,11 @@ It will produce this output sequence:
 ATGAATATAAAAGATTTTTTACTTGAGTTTAAAACTGAAA...
 ```
 
+If you don't want `polypolish` added to the sequence descriptions, you can pipe Polypolish through sed:
+```
+polypolish polish draft.fasta filtered_1.sam filtered_2.sam | sed 's/ polypolish//' > polished.fasta
+``` 
+
 For how Polypolish used to behave prior to v0.6.0, see [issue #7](https://github.com/rrwick/Polypolish/issues/7).
 
 
