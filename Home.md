@@ -14,8 +14,6 @@ Long-read assemblies with short-read polishing can be very accurate, and their n
 
 Polypolish is a short-read polishing tool that differs from existing tools in an important way: it uses short-read alignments where each read is aligned to _all_ possible locations. This means that errors in repeats will be covered by short-read alignments, and Polypolish can therefore fix those errors. For an illustrated walk-through of how it works, check out the [[Toy example]] page of this wiki.
 
-In my tests, Polypolish outperformed other short-read polishing tools on long-read assemblies of bacterial genomes. A manuscript is in the works – stay tuned!
-
 
 ## Some caveats
 
