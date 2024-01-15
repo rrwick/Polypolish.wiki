@@ -73,7 +73,7 @@ polypolish polish draft.fasta filtered_*.sam > polished.fasta
 ## Careful mode
 
 Polypolish is unlikely to introduce errors during polishing, but if you want to be _very_ sure that Polypolish doesn't introduce errors, use `--careful`:
-```
+```bash
 polypolish filter --in1 alignments_1.sam --in2 alignments_2.sam --out1 filtered_1.sam --out2 filtered_2.sam
 polypolish polish --careful draft.fasta filtered_1.sam filtered_2.sam > polished.fasta
 ```
