@@ -11,7 +11,7 @@
 * [Should I run multiple rounds of Polypolish polishing?](#should-i-run-multiple-rounds-of-polypolish-polishing)
 * [Why does Polypolish only use end-to-end alignments?](#why-does-polypolish-only-use-end-to-end-alignments)
 * [Can Polypolish add/remove bases at the start/end of a sequence?](#can-polypolish-addremove-bases-at-the-startend-of-a-sequence)
-* [Can I prevent Polypolish from changing contig names?](#can-i-prevent-polypolish-from-changing-contig-names)
+* [Does Polypolish change contig names?](#does-polypolish-change-contig-names)
 * [Why are `polypolish filter` and `polypolish polish` separate?](#why-are-polypolish-filter-and-polypolish-polish-separate)
 
 
