@@ -1,56 +1,10 @@
-Before running Polypolish, you can optionally run the `polypolish_insert_filter.py` script to exclude some alignments based on their insert size. This should reduce the number of excessive alignments, particularly near the edges of repeat sequences, improving Polypolish's ability to fix errors in those regions.
+Before running `polypolish polish`, you can optionally run `polypolish filter` to exclude some alignments based on their insert size. This should reduce the number of excessive alignments, particularly near the edges of repeat sequences, improving Polypolish's ability to fix errors in those regions.
 
-
-
-## Requirements and installation
-
-The `polypolish_insert_filter.py` script is stand-alone and written entirely in Python, so all you need is a modern version of Python (3.6 or later) to run it. You can copy it to a directory in your `PATH` variable (e.g. `/usr/local/bin/` or `~/.local/bin/`) for more convenient use.
-
-
-
-## Usage
-
-Basic usage:
-```bash
-polypolish_insert_filter.py --in1 alignments_1.sam --in2 alignments_2.sam --out1 filtered_1.sam --out2 filtered_2.sam
-```
-
-Full help text:
-```
-  _____        _                       _  _       _     
- |  __ \      | |                     | |(_)     | |    
- | |__) |___  | | _   _  _ __    ___  | | _  ___ | |__  
- |  ___// _ \ | || | | || '_ \  / _ \ | || |/ __|| '_ \ 
- | |   | (_) || || |_| || |_) || (_) || || |\__ \| | | |
- |_|    \___/ |_| \__, || .__/  \___/ |_||_||___/|_| |_|
-                   __/ || |                             
-                  |___/ |_|                             
-
-Polypolish insert size alignment filter v0.5.0
-github.com/rrwick/Polypolish
-
-Inputs:
-  --in1 IN1                         Input SAM file (first read in pairs)
-  --in2 IN2                         Input SAM file (first second in pairs)
-
-Outputs:
-  --out1 OUT1                       Output SAM file (first read in pairs)
-  --out2 OUT2                       Output SAM file (first second in pairs)
-
-Settings:
-  --orientation {fr,rf,ff,rr,auto}  Expected pair orientation (default: determine automatically)
-  --low LOW                         Low percentile threshold (default: 0.1)
-  --high HIGH                       High percentile threshold (default: 99.9)
-
-Help:
-  -h, --help                        Show this help message and exit
-  --version                         Show program's version number and exit
-```
 
 
 ## The goal
 
-Insert size filtering aims to use read pairing to remove spurious alignments, i.e. alignments of a read to the wrong instance of a repeat.
+Insert-size filtering aims to use read pairing to remove spurious alignments, i.e. alignments of a read to the wrong instance of a repeat.
 
 Consider this toy example, where read A-1 aligns to three locations (because it's in a repeat) and read A-2 (its pair) aligns to only one location:
 
@@ -89,39 +43,4 @@ The difference is small but positive: for every assembly, Polypolish v0.5.0 prod
 
 ## Mate-pair read sets
 
-I haven't yet tried this script with [mate-pair](https://sapac.illumina.com/science/technology/next-generation-sequencing/mate-pair-sequencing.html) read sets, because these are uncommon for bacterial genomes. However, insert size filtering should work especially well with mate-pair reads. A large insert size increases the chance that at least one read in each pair has a unique alignment (i.e. decreases the chance that both reads in a pair fall in a repeat). Since mate-pair libraries can have multi-kilobase insert sizes, they should provide a lot of alignment-culling power to the `polypolish_insert_filter.py` script.
-
-
-
-## Speed boost
-
-Since the `polypolish_insert_filter.py` script is pure Python, you might be able to get a speed boost using [PyPy](https://www.pypy.org/) or  [Cython](https://cython.org). I tried both approaches and only got a modest improvement, but your milage may vary.
-
-You can run the script with PyPy like this:
-```bash
-pypy3 polypolish_insert_filter.py
-```
-
-Or if you have installed the script to somewhere in your PATH, change the first line in the file to look like this:
-```
-#!/usr/bin/env pypy3
-```
-
-Here are instructions (based on [this Stack Overflow question](https://stackoverflow.com/questions/22507592/making-an-executable-in-cython)) to compile the script to an executable binary with Cython. I'd also recommend doing the compilation in the repo's [`scripts`](https://github.com/rrwick/Polypolish/tree/main/scripts) directory to take advantage of the [Cython pxd file](https://cython.readthedocs.io/en/latest/src/tutorial/pure.html#augmenting-pxd) which will result in a faster executable. You'll also need to change the directory paths and Python version to whatever is appropriate for your system:
-```bash
-# Directory containing Python.h file:
-INCLUDE_DIR=/opt/homebrew/Cellar/python@3.9/3.9.9/Frameworks/Python.framework/Versions/3.9/include/python3.9
-
-# Directory containing libpython*.so or libpython*.dylib file:
-LIBRARY_DIR=/opt/homebrew/Cellar/python@3.9/3.9.9/Frameworks/Python.framework/Versions/3.9/lib/python3.9/config-3.9-darwin
-
-# Name of Python library in LIBRARY_DIR (not including 'lib' at start or file extension):
-LIBRARY_NAME=python3.9
-
-cython -3 --embed polypolish_insert_filter.py
-gcc polypolish_insert_filter.c -I"$INCLUDE_DIR" -L"$LIBRARY_DIR" -l"$LIBRARY_NAME" -o polypolish_insert_filter
-rm polypolish_insert_filter.c
-```
-
-If this completes successfully, you should have an executable file named `polypolish_insert_filter`.
-
+I haven't yet tried this script with [mate-pair](https://sapac.illumina.com/science/technology/next-generation-sequencing/mate-pair-sequencing.html) read sets, because these are uncommon for bacterial genomes. However, insert-size filtering should work especially well with mate-pair reads. A large insert size increases the chance that at least one read in each pair has a unique alignment (i.e. decreases the chance that both reads in a pair fall in a repeat). Since mate-pair libraries can have multi-kilobase insert sizes, they should provide a lot of alignment-culling power to `polypolish filter`.
