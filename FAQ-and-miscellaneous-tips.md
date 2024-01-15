@@ -12,6 +12,7 @@
 * [Why does Polypolish only use end-to-end alignments?](#why-does-polypolish-only-use-end-to-end-alignments)
 * [Can Polypolish add/remove bases at the start/end of a sequence?](#can-polypolish-addremove-bases-at-the-startend-of-a-sequence)
 * [Can I prevent Polypolish from changing contig names?](#can-i-prevent-polypolish-from-changing-contig-names)
+* [Why are `polypolish filter` and `polypolish polish` separate?](#why-are-polypolish-filter-and-polypolish-polish-separate)
 
 
 
@@ -212,3 +213,13 @@ ATGAATATAAAAGATTTTTTACTTGAGTTTAAAACTGAAA...
 ```
 
 For how Polypolish used to behave prior to v0.6.0, see [issue #7](https://github.com/rrwick/Polypolish/issues/7).
+
+
+
+<br>
+
+## Why are `polypolish filter` and `polypolish polish` separate?
+
+In [[How to run Polypolish]], you can see that two Polypolish commands are needed: `polypolish filter` and `polypolish polish`. You might wonder why I didn't combine these together so Polypolish is simpler to run?
+
+This is because the `polypolish filter` command only applies to paired-end read sets, so it isn't needed for unpaired reads. Also, if you have multiple different paired-end read sets (e.g. you sequenced your isolate multiple times), then you must run `polypolish filter` separately for each of the paired-end sets before giving all filtered alignments to `polypolish polish`.
