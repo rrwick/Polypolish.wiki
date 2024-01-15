@@ -47,7 +47,7 @@ If you want Polypolish to be less conservative (i.e. more willing to fix errors 
 
 If you want Polypolish to be more conservative (i.e. only fixing errors when the evidence is _very_ strong), you could use these options:
 ```
---min_depth 15 --fraction_invalid 0.1 --fraction_valid 0.6
+--min_depth 15 --fraction_invalid 0.1 --fraction_valid 0.6 --careful
 ```
 
 See the [[Toy example]] page for a deeper explanation of how these options work.
@@ -74,7 +74,7 @@ I've successfully tried Polypolish on a _Drosophila_ genome, but it was pretty s
 
 Short answer: probably! While designed with isolates in mind, Polypolish is conservative (unlikely to introduce errors) and should for the most part work well on long-read metagenome assemblies too.
 
-I can, however, think of one particular case where Polypolish could introduce an error into a metagenome: when you've got a very similar sequence shared between a high-depth genome and a low-depth genome. E.g. genome A has 2000× read depth and genome B has 20× read depth, and both share some sequence at high identity. In that case, there's a risk that Polypolish could change the shared sequence in genome B to look like the shared sequence in genome A. I don't think it's a big risk, but keep it in mind. Therefore, in a metagenome that's been polished with Polypolish, the high-depth genomes may be more accurate than the low-depth genomes.
+I can, however, think of one particular case where Polypolish could introduce an error into a metagenome: when you've got a very similar sequence shared between a high-depth genome and a low-depth genome. E.g. genome A has 2000× read depth and genome B has 20× read depth, and both share some sequence at high identity. In that case, there's a risk that Polypolish could change the shared sequence in genome B to look like the shared sequence in genome A. For this reason, I recommend using the `--careful` option when polishing a metagenome.
 
 It's also worth pointing out that Polypolish was made with _completed_ genome assemblies in mind: its input should ideally be one-contig-per-replicon. Some metagenome assemblies get pretty messy, especially when you have a mixture of closely-related genomes. I don't know how well Polypolish would perform on a highly-fragmented metagenome assembly, so interpret any results with caution.
 
@@ -141,7 +141,7 @@ bowtie2 -a -p 16 -x draft.fasta -U reads_1.fastq.gz > alignments_1.sam
 bowtie2 -a -p 16 -x draft.fasta -U reads_2.fastq.gz > alignments_2.sam
 ```
 
-Paired-end reads usually have suffixes on read names (`/1` and `/2`). BWA-MEM removes these when making the SAM file (so first-in-pair and second-in-pair reads have the same name) but Bowtie2 does not. So in order to use [[Polypolish's insert filter|Insert-size-filter]], you may have to remove these suffixes like this:
+Paired-end reads usually have suffixes on read names (`/1` and `/2`). BWA-MEM removes these when making the SAM file (so first-in-pair and second-in-pair reads have the same name) but Bowtie2 does not. So in order to run [[Polypolish's insert filter|Insert-size-filter]], you may have to remove these suffixes like this:
 ```bash
 sed -i 's|/1\t|\t|' alignments_1.sam
 sed -i 's|/2\t|\t|' alignments_2.sam
@@ -195,11 +195,20 @@ Adding/removing bases at the start/end of a contig gets tricky for circular sequ
 
 <br>
 
-## Can I prevent Polypolish from changing contig names?
+## Does Polypolish change contig names?
 
-By default, Polypolish adds `_polypolish` to contig names. For example, if an input contig was named `contig_8`, the corresponding output contig will be named `contig_8_polypolish`.
+As of v0.6.0, Polypolish will _not_ change the names of contigs. It will, however, add `polypolish` to the contig's description.
 
-If you'd prefer that the output contigs have the same names as the input contigs (see [issue #7](https://github.com/rrwick/Polypolish/issues/7)), I'd suggest running Polypolish through [sed](https://www.gnu.org/software/sed/manual/sed.html) like this:
-```bash
-polypolish draft.fasta alignments_1.sam alignments_2.sam | sed 's/_polypolish//' > polished.fasta
+For example, given this sequence as input:
 ```
+>chromosome circular=true
+ATGAATATAAAAGATTTTTTACTTGAGTTTAAAACTGAAA...
+```
+
+It will produce this output sequence:
+```
+>chromosome circular=true polypolish
+ATGAATATAAAAGATTTTTTACTTGAGTTTAAAACTGAAA...
+```
+
+For how Polypolish used to behave prior to v0.6.0, see [issue #7](https://github.com/rrwick/Polypolish/issues/7).
