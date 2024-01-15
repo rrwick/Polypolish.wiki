@@ -70,6 +70,19 @@ polypolish polish draft.fasta filtered_*.sam > polished.fasta
 ```
 
 
+## Careful mode
+
+Polypolish is unlikely to introduce errors during polishing, but if you want to be _very_ sure that Polypolish doesn't introduce errors, use `--careful`:
+```
+polypolish filter --in1 alignments_1.sam --in2 alignments_2.sam --out1 filtered_1.sam --out2 filtered_2.sam
+polypolish polish --careful draft.fasta filtered_1.sam filtered_2.sam > polished.fasta
+```
+
+This will make Polypolish discard any read that aligns to multiple places. This effectively blinds Polypolish to repeat regions of the genome, which at the highest risk of introduced errors. But it also means that Polypolish cannot fix any errors in repeat regions.
+
+I recommend the use of `--careful` when read depth is low: 20× or less.
+
+
 ## Debug file
 
 Polypolish has a `--debug` option which you can use to save per-base polishing information in a tab-delimited format. You can use it like this:
