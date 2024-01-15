@@ -86,7 +86,7 @@ I recommend the use of `--careful` when read depth is low: 20× or less.
 
 Polypolish has a `--debug` option which you can use to save per-base polishing information in a tab-delimited format. You can use it like this:
 ```bash
-polypolish polish --debug polished.tsv draft.fasta alignments_1.sam alignments_2.sam > polished.fasta
+polypolish polish --debug polished.tsv draft.fasta filtered_1.sam filtered_2.sam > polished.fasta
 ```
 
 The resulting file will have one line for each base of the assembly, so it will be hundreds of megabytes in size for a typical bacterial genome. See the [[Toy example]] page for an example of what this file looks like.
