@@ -77,7 +77,7 @@ Polypolish is unlikely to introduce errors during polishing, but if you want to 
 polypolish polish --careful draft.fasta filtered_1.sam filtered_2.sam > polished.fasta
 ```
 
-This will make Polypolish discard any read that aligns to multiple places. This effectively blinds Polypolish to repeat regions of the genome, which at the highest risk of introduced errors. But it also means that Polypolish cannot fix any errors in repeat regions.
+This will make Polypolish discard any read that aligns to multiple places. This effectively blinds Polypolish to repeat regions of the genome, which are at the highest risk of introduced errors. But it also means that Polypolish cannot fix any errors in repeat regions.
 
 I recommend the use of `--careful` when read depth is low: 20× or less.
 
