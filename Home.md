@@ -19,7 +19,7 @@ Polypolish is a short-read polishing tool that differs from existing tools in an
 
 No polishing tool is perfect, Polypolish included. This means that you should make your long-read assembly as accurate as possible _before_ doing any short-read polishing. [Trycycler](https://github.com/rrwick/Trycycler) can deliver clean assemblies which are free from medium-to-large scale errors. Long-read polishing with [Medaka](https://github.com/nanoporetech/medaka) can further improve accuracy, so this should be done before running Polypolish.
 
-Since different short-read polishers use different algorithms, I have found that using a combination of tools can deliver the most accurate assemblies. Aside from Polypolish, I like both [ntEdit](https://github.com/bcgsc/ntEdit) and [POLCA](https://github.com/alekseyzimin/masurca) – try using them in addition to Polypolish.
+Since different short-read polishers use different algorithms, I have found that using a combination of tools can deliver the most accurate assemblies. Aside from Polypolish, my favourite polisher is [pypolca](https://github.com/gbouras13/pypolca) – try using it in addition to Polypolish.
 
 Nothing about Polypolish is intrinsically specific to bacterial genomes – its approach should work on eukaryotes too. However, I've only ever used it on bacterial genomes, and repeat-rich eukaryote genomes might cause issues (see [[this question in the FAQ|FAQ-and-miscellaneous-tips#does-polypolish-work-on-eukaryote-genomes]]). Try at your own risk!
 
