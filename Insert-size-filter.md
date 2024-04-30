@@ -1,4 +1,4 @@
-Before running `polypolish polish`, you can optionally run `polypolish filter` to exclude some alignments based on their insert size. This should reduce the number of excessive alignments, particularly near the edges of repeat sequences, improving Polypolish's ability to fix errors in those regions.
+Before running `polypolish polish`, you can (and probably should) run `polypolish filter` to exclude some alignments based on their insert size. This should reduce the number of excessive alignments, particularly near the edges of repeat sequences, improving Polypolish's ability to fix errors in those regions.
 
 
 
