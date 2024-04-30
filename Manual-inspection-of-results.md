@@ -1,6 +1,6 @@
 The [`compare_assemblies.py`](https://github.com/rrwick/Perfect-bacterial-genome-tutorial/blob/main/scripts/compare_assemblies.py) script can help you to manually inspect polishing results.
 
-It takes two assemblies (e.g. pre-polishing and post-polishing) as input, aligns them and then produces a human-readable output showing regions of the alignment where there are differences. It can compare any two assemblies (i.e. they doesn't have to be pre/post Polypolish) as long as the two assemblies have the same contigs in the same order.
+It takes two assemblies (e.g. pre-polishing and post-polishing) as input, aligns them and then produces a human-readable output showing regions of the alignment where there are differences. It can compare any two assemblies (i.e. they don't have to be pre/post Polypolish) as long as the two assemblies have the same contigs in the same order.
 
 Requirements, installation instructions and usage are available here:<br>
 [github.com/rrwick/Perfect-bacterial-genome-tutorial/wiki/Comparing-assemblies](https://github.com/rrwick/Perfect-bacterial-genome-tutorial/wiki/Comparing-assemblies)
