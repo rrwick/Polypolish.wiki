@@ -35,7 +35,7 @@ You might wonder why the script doesn't simply exclude failed alignments from th
 
 <p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/insert_size_filter/polypolish_v0.4.3_vs_v0.5.0.png" alt="Polish v0.4.3 vs v0.5.0" width="100%"></p>
 
-This figure compares Polypolish v0.4.3 (no insert size alignment filter) with Polypolish v0.5.0 (with insert size alignment filter) using the data from the [Polypolish manuscript](https://doi.org/10.1101/2021.10.14.464465). Results are shown for Polypolish alone and Polypolish+POLCA (the combination recommended in the manuscript) using both simulated reads (A) and real reads (B), following the same methods used in the manuscript.
+This figure compares Polypolish v0.4.3 (no insert size alignment filter) with Polypolish v0.5.0 (with insert size alignment filter) using the data from the [Polypolish manuscript](https://doi.org/10.1101/2021.10.14.464465). Results are shown for Polypolish alone and Polypolish+POLCA (the combination recommended in the manuscript) using both simulated reads **(A)** and real reads **(B)**, following the same methods used in the manuscript.
 
 The difference is small but positive: for every assembly, Polypolish v0.5.0 produced an equivalent or more accurate sequence than Polypolish v0.4.3.
 
