@@ -79,7 +79,9 @@ polypolish polish --careful draft.fasta filtered_1.sam filtered_2.sam > polished
 
 This will make Polypolish discard any read that aligns to multiple places. This effectively blinds Polypolish to repeat regions of the genome, which are at the highest risk of introduced errors. But it also means that Polypolish cannot fix any errors in repeat regions.
 
-I recommend the use of `--careful` when read depth is low: 20× or less.
+I recommend the use of `--careful` when read depth is low: 25× or less.
+
+More info on careful mode and relevant benchmarks are available in [this paper](https://doi.org/10.1099/mgen.0.001254).
 
 
 ## Debug file
