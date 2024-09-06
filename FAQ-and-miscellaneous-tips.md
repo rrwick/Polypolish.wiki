@@ -64,7 +64,9 @@ Polypolish was designed with bacterial genomes in mind, but it should also work 
 
 To illustrate the problem, consider two bacterial genomes I have used with Polypolish: [_Bacillus subtilis_ NC_000964.3](https://www.ncbi.nlm.nih.gov/nuccore/NC_000964.3) and [_Bordetella pertussis_ NC_002929.2](https://www.ncbi.nlm.nih.gov/nuccore/NC_002929.2). About 2% of the _Bacillus_ genome is repetitive, and my 1.4 million reads for that genome result in 1.6 million alignments. Most reads only align to a single place, so there aren't that many more alignments than reads. The _Bordetella_ genome is a similar size, but it is 9% repetitive due to hundreds of copies of IS<em>481</em>. For that genome, 1.4 million reads result in a whopping 13.6 million alignments! Eukaryote genomes can be 50% or more repetitive, so I shudder to think how many alignments they might generate.
 
-I've successfully tried Polypolish on a _Drosophila_ genome, but it was pretty slow (took ~6 hours).  If you try it on a bigger genome, let me know how well (or not well) it worked.
+I've successfully tried Polypolish on a _Drosophila_ genome, but it was pretty slow (took ~6 hours). If you try it on a bigger genome, let me know how well (or not well) it worked.
+
+Also, Richard Wheeler wrote a tool named [polyalign](https://github.com/zephyris/polyalign) which may help with some of Polypolish's memory usage problems with eukaryote genomes (see [issue #25](https://github.com/rrwick/Polypolish/issues/25)).
 
 
 
