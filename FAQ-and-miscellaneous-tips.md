@@ -13,7 +13,7 @@
 * [Can Polypolish add/remove bases at the start/end of a sequence?](#can-polypolish-addremove-bases-at-the-startend-of-a-sequence)
 * [Does Polypolish change contig names?](#does-polypolish-change-contig-names)
 * [Why are `polypolish filter` and `polypolish polish` separate?](#why-are-polypolish-filter-and-polypolish-polish-separate)
-
+* [Saving Polypolish's log to file](#saving-polypolishs-log-to-file)
 
 
 <br>
@@ -230,3 +230,23 @@ For how Polypolish used to behave prior to v0.6.0, see [issue #7](https://github
 In [[How to run Polypolish]], you can see that two Polypolish commands are needed: `polypolish filter` and `polypolish polish`. You might wonder why I didn't combine these together so Polypolish is simpler to run?
 
 This is because the `polypolish filter` command only applies to paired-end read sets, so it isn't needed for unpaired reads. Also, if you have multiple different paired-end read sets (e.g. you sequenced your isolate multiple times), then you must run `polypolish filter` separately for each of the paired-end sets before giving all filtered alignments to `polypolish polish`.
+
+
+
+<br>
+
+## Saving Polypolish's log to file
+
+Polypolish outputs human-readable information to `stderr` but doesn't create a log file. If you'd like to save the log output to a file while still seeing it in the terminal, you can use the `tee` command as follows:
+```bash
+polypolish filter --in1 alignments_1.sam --in2 alignments_2.sam --out1 filtered_1.sam --out2 filtered_2.sam 2> >(tee polypolish.log)
+polypolish polish draft.fasta filtered_1.sam filtered_2.sam 1> polished.fasta 2> >(tee -a polypolish.log)
+```
+
+The first command creates a new log file named `polypolish.log`, and the second command appends to this file.
+
+By default, this log file will include [ANSI escape codes](https://en.wikipedia.org/wiki/ANSI_escape_code) for terminal formatting (e.g., colors and bold text). If you'd prefer a 'clean' log without formatting, use the following commands to strip out the escape codes:
+```bash
+polypolish filter --in1 alignments_1.sam --in2 alignments_2.sam --out1 filtered_1.sam --out2 filtered_2.sam 2> >(tee >(sed 's/\x1b\[[0-9;]*m//g' > polypolish.log))
+polypolish polish draft.fasta filtered_1.sam filtered_2.sam 1> polished.fasta 2> >(tee >(sed 's/\x1b\[[0-9;]*m//g' >> polypolish.log))
+```
