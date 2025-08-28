@@ -8,6 +8,7 @@
 * [Does the order of alignments in the SAM file matter?](#does-the-order-of-alignments-in-the-sam-file-matter)
 * [Can I use Bwa-mem2 instead of BWA-MEM?](#can-i-use-bwa-mem2-instead-of-bwa-mem)
 * [Can I use Bowtie2 instead of BWA-MEM?](#can-i-use-bowtie2-instead-of-bwa-mem)
+* [Can I use BBMap instead of BWA-MEM?](#can-i-use-bbmap-instead-of-bwa-mem)
 * [Should I run multiple rounds of Polypolish polishing?](#should-i-run-multiple-rounds-of-polypolish-polishing)
 * [Why does Polypolish only use end-to-end alignments?](#why-does-polypolish-only-use-end-to-end-alignments)
 * [Can Polypolish add/remove bases at the start/end of a sequence?](#can-polypolish-addremove-bases-at-the-startend-of-a-sequence)
@@ -148,6 +149,21 @@ Paired-end reads usually have suffixes on read names (`/1` and `/2`). BWA-MEM re
 ```bash
 sed -i 's|/1\t|\t|' alignments_1.sam
 sed -i 's|/2\t|\t|' alignments_2.sam
+```
+
+
+
+<br>
+
+## Can I use BBMap instead of BWA-MEM?
+
+I don't have much experience with [BBMap](https://sourceforge.net/projects/bbmap), but with some help from [@baku4](https://github.com/baku4) (see [pull request #33](https://github.com/rrwick/Polypolish/pull/33)), I tried it out and it seems to work well. Run it like this:
+```bash
+bbmap.sh ref=draft.fasta in=reads_1.fastq.gz out=alignments_1.sam secondary=t sssr=0 maxsites=1000 ambiguous=all trd=t saa=f
+bbmap.sh ref=draft.fasta in=reads_2.fastq.gz out=alignments_2.sam secondary=t sssr=0 maxsites=1000 ambiguous=all trd=t saa=f
+polypolish filter --in1 alignments_1.sam --in2 alignments_2.sam --out1 filtered_1.sam --out2 filtered_2.sam
+polypolish polish draft.fasta filtered_1.sam filtered_2.sam > polished.fasta
+rm -r ref *.sam
 ```
 
 
