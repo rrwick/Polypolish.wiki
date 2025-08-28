@@ -208,7 +208,7 @@ In cases like this, clipped alignments represent incorrectly placed reads, so Po
 
 No, it cannot. Polypolish will only fix errors that are in the middle of your sequence, not errors right at the ends. For example, if your sequence was missing a few bases at its end, Polypolish will not add them back in. For a specific example, take a look at [this issue](https://github.com/rrwick/Polypolish/issues/1) where [Devon O'Rourke](https://github.com/devonorourke) set one up.
 
-Adding/removing bases at the start/end of a contig gets tricky for circular sequences, and most bacterial sequences are circular. So I would recommend that you fix up the ends of your contigs before polishing with Polypolish, e.g. use [Trycycler](https://github.com/rrwick/Trycycler) which gives clean circularisation for bacterial genomes.
+Adding/removing bases at the start/end of a contig gets tricky for circular sequences, and most bacterial sequences are circular. So I would recommend that you fix up the ends of your contigs before polishing with Polypolish, e.g. use [Autocycler](https://github.com/rrwick/Autocycler) which gives clean circularisation for bacterial genomes.
 
 
 
