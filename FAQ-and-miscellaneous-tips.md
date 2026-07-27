@@ -145,11 +145,7 @@ bowtie2 -a -p 16 -x draft.fasta -U reads_1.fastq.gz > alignments_1.sam
 bowtie2 -a -p 16 -x draft.fasta -U reads_2.fastq.gz > alignments_2.sam
 ```
 
-Paired-end reads usually have suffixes on read names (`/1` and `/2`). BWA-MEM removes these when making the SAM file (so first-in-pair and second-in-pair reads have the same name) but Bowtie2 does not. So in order to run [[Polypolish's insert filter|Insert-size-filter]], you may have to remove these suffixes like this:
-```bash
-sed -i 's|/1\t|\t|' alignments_1.sam
-sed -i 's|/2\t|\t|' alignments_2.sam
-```
+Paired-end reads usually have suffixes on read names (`/1` and `/2`). BWA-MEM removes these when making the SAM file (so first-in-pair and second-in-pair reads have the same name) but Bowtie2 does not. As of v0.7.0, [[Polypolish's insert filter|Insert-size-filter]] recognises `/1` and `/2` suffixes, so this will work.
 
 
 

@@ -33,5 +33,5 @@ Check out the [[Software requirements]] and [[Installation]] pages to get Polypo
 If you want to read more, here is the original Polypolish manuscript:<br>
 [Wick RR, Holt KE. Polypolish: short-read polishing of long-read bacterial genome assemblies. PLOS Computational Biology. 2022. doi:10.1371/journal.pcbi.1009802.](https://doi.org/10.1371/journal.pcbi.1009802)
 
-This manuscript introduces Polypolish v0.6.0, so if you are using the current version of Polypolish, please cite this:<br>
+This follow-up manuscript describes Polypolish v0.6.0:<br>
 [Bouras G, Judd LM, Edwards RA, Vreugde S, Stinear TP, Wick RR. How low can you go? Short-read polishing of Oxford Nanopore bacterial genome assemblies. Microbial Genomics. 2024. doi:10.1099/mgen.0.001254.](https://doi.org/10.1099/mgen.0.001254)
