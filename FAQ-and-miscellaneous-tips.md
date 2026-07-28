@@ -6,9 +6,9 @@
 * [Does Polypolish work on metagenomes?](#does-polypolish-work-on-metagenomes)
 * [Can I align my paired-end reads in a single BWA-MEM command?](#can-i-align-my-paired-end-reads-in-a-single-bwa-mem-command)
 * [Does the order of alignments in the SAM file matter?](#does-the-order-of-alignments-in-the-sam-file-matter)
-* [Can I use Bwa-mem2 instead of BWA-MEM?](#can-i-use-bwa-mem2-instead-of-bwa-mem)
-* [Can I use Bowtie2 instead of BWA-MEM?](#can-i-use-bowtie2-instead-of-bwa-mem)
-* [Can I use BBMap instead of BWA-MEM?](#can-i-use-bbmap-instead-of-bwa-mem)
+* [Can I use Bwa-mem2 to align reads?](#can-i-use-bwa-mem2-to-align-reads)
+* [Can I use Bowtie2 to align reads?](#can-i-use-bowtie2-to-align-reads)
+* [Can I use BBMap to align reads?](#can-i-use-bbmap-to-align-reads)
 * [Should I run multiple rounds of Polypolish polishing?](#should-i-run-multiple-rounds-of-polypolish-polishing)
 * [Why does Polypolish only use end-to-end alignments?](#why-does-polypolish-only-use-end-to-end-alignments)
 * [Can Polypolish add/remove bases at the start/end of a sequence?](#can-polypolish-addremove-bases-at-the-startend-of-a-sequence)
@@ -126,7 +126,7 @@ Assuming your SAM files meet the above requirement (all alignments for each read
 
 <br>
 
-## Can I use Bwa-mem2 instead of BWA-MEM?
+## Can I use Bwa-mem2 to align reads?
 
 Yes! [Bwa-mem2](https://github.com/bwa-mem2/bwa-mem2) is a faster implementation of BWA-MEM. It produces nearly identical alignments to BWA-MEM, so its alignments are definitely appropriate for use with Polypolish.
 
@@ -134,7 +134,7 @@ Yes! [Bwa-mem2](https://github.com/bwa-mem2/bwa-mem2) is a faster implementation
 
 <br>
 
-## Can I use Bowtie2 instead of BWA-MEM?
+## Can I use Bowtie2 to align reads?
 
 [Bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml) is another popular short-read aligner, and like BWA-MEM, it has an option (`-a`) to align each read to all possible locations. So yes, you can use it to generate alignments for Polypolish. However, I used BWA-MEM when developing and testing Polypolish, and I've only briefly tried using Bowtie2. So BWA-MEM is probably the safer choice.
 
@@ -151,7 +151,7 @@ Paired-end reads usually have suffixes on read names (`/1` and `/2`). BWA-MEM re
 
 <br>
 
-## Can I use BBMap instead of BWA-MEM?
+## Can I use BBMap to align reads?
 
 I don't have much experience with [BBMap](https://sourceforge.net/projects/bbmap), but with some help from [@baku4](https://github.com/baku4) (see [pull request #33](https://github.com/rrwick/Polypolish/pull/33)), I tried it out and it seems to work well. Run it like this:
 ```bash
