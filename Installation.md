@@ -33,10 +33,10 @@ Polypolish is also on [Bioconda](https://bioconda.github.io/recipes/polypolish/R
 
 To install polypolish in your currently active environment:
 ```bash
-conda install -c bioconda polypolish
+conda install -c conda-forge -c bioconda polypolish
 ```
 
 To create a new conda environment for Polypolish:
 ```bash
-conda create -c bioconda -n polypolish polypolish  
+conda create -c conda-forge -c bioconda -n polypolish polypolish  
 ```

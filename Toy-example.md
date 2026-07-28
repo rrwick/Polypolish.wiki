@@ -37,7 +37,7 @@ Using an all-alignments input, Polypolish tallies up the read sequences at each 
 Some things to note:
 * Each base of the assembly usually corresponds to a single base from the reads. However, a deletion in the reads relative to the assembly results in no base (shown as `-`) and an insertion in the reads relative to the assembly results in multiple bases at one position (a squished `CT` in this example).
 * The shaded green area represents the read depth at each position of the assembly. In non-repetitive regions (where reads align to only one position), the read depth is equivalent to the number of alignments. But for repetitive regions, the read depth is less than the number of alignments. This is because reads with multiple alignments only contribute fractional depth to each of their locations. E.g. when a read aligns to two possible places, it adds 0.5 depth to each of those places.
-* The dotted red lines represent the threshold depths (used in the next step and explained more there). For the invalid threshold depth (bottom dotted red line), Polypolish sets this to 20% of the read depth (adjustable with `--fraction_invalid`). For the valid threshold depth (top dotted red line), Polypolish sets this to either 5 (adjustable with `--min_depth`) or half the read depth (adjustable with `--fraction_valid`), whichever is larger. This toy example has low read depth, so the valid threshold depth is the minimum (5) for many positions of the assembly. In a real situation (with higher read depth), the valid threshold depth would be half the read depth for most positions of the assembly.
+* The dotted red lines represent the threshold depths (used in the next step and explained more there). For the invalid threshold depth (bottom dotted red line), Polypolish sets this to 20% of the read depth (adjustable with `--fraction_invalid`) with a minimum value of 1. For the valid threshold depth (top dotted red line), Polypolish sets this to either 5 (adjustable with `--min_depth`) or half the read depth (adjustable with `--fraction_valid`), whichever is larger. This toy example has low read depth, so the valid threshold depth is the minimum (5) for many positions of the assembly. In a real situation (with higher read depth), the valid threshold depth would be half the read depth for most positions of the assembly.
 * You might notice that the pileup seems to be missing some sequences which were in the alignment. E.g. a few reads aligned all the way to the end of the assembly, but in the pileup there are two bases at the end with no sequence. This is due to Polypolish's [[alignment trimming]] logic.
 
 
@@ -45,7 +45,7 @@ Some things to note:
 
 Polypolish will assess these conditions for each position in the pileup:
 1. All sequences are either valid (greater than or equal to the valid threshold depth) or invalid (less than the invalid threshold depth). I.e. none of the sequences fall in between those two thresholds which would indicate ambiguous validity.
-1. There is one and only one valid sequence. A valid sequence is defined as a sequence in the pileup which occurs equal to more times than the valid threshold depth (controlled by `--min_depth` and `--fraction_valid`).
+1. There is one and only one valid sequence. A valid sequence is defined as a sequence in the pileup which occurs at least as many times as the valid threshold depth (controlled by `--min_depth` and `--fraction_valid`).
 3. The read depth is sufficiently high (controlled by `--min_depth`).
 4. The one valid sequence differs from the assembly base.
 

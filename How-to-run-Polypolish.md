@@ -70,7 +70,7 @@ rm *.l2b *.mbw *.sam                   # if using minibwa
 
 ## Using other types of short reads
 
-Polypolish works with any number of SAM files, so unpaired reads are easy:
+Polypolish works with one or more SAM files, so unpaired reads are easy:
 ```bash
 bwa index draft.fasta
 bwa mem -t 16 -a draft.fasta reads.fastq.gz > alignments.sam

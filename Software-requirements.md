@@ -2,8 +2,6 @@ Polypolish runs on macOS and Linux. It is coded in [Rust](https://www.rust-lang.
 
 
 
-## BWA aligner
+## Aligner
 
-Polypolish takes SAM files from the [BWA aligner](https://github.com/lh3/bwa) as input, so you will want to have that tool installed. It's easy to build from source (just clone, make and copy the single executable into your path), or else you can use a package manager such as [Homebrew](https://brew.sh/) or [APT](https://en.wikipedia.org/wiki/APT_(software)).
-
-Alternatively, you can use [minibwa](https://github.com/lh3/minibwa) which is the successor to BWA. [Bowtie 2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml) should also work, though I've tested it less. Other short-read aligners like [minimap2](https://github.com/lh3/minimap2) may work with Polypolish, but I haven't tested them myself. Read more about alternative aligners on the [[FAQ and miscellaneous tips]] page.
+Polypolish takes SAM files from the [BWA-MEM aligner](https://github.com/lh3/bwa) as input, so you will want to have that tool installed. Alternatively, you can use [minibwa](https://github.com/lh3/minibwa) which is the successor to BWA-MEM. [Bowtie 2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml) should also work, though I've tested it less. Other short-read aligners like [minimap2](https://github.com/lh3/minimap2) may work with Polypolish, but I haven't tested them myself. Read more about alternative aligners on the [[FAQ and miscellaneous tips]] page.
