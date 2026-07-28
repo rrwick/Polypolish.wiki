@@ -1,4 +1,4 @@
-## Quick start
+## Quick start (using BWA-MEM)
 
 ```bash
 bwa index draft.fasta
@@ -10,6 +10,19 @@ rm *.amb *.ann *.bwt *.pac *.sa *.sam
 ```
 
 
+## Quick start (using minibwa)
+
+```bash
+minibwa index draft.fasta
+minibwa map -t 16 -N 1000 --outn=1000 draft.fasta reads_1.fastq.gz > alignments_1.sam
+minibwa map -t 16 -N 1000 --outn=1000 draft.fasta reads_2.fastq.gz > alignments_2.sam
+polypolish filter --in1 alignments_1.sam --in2 alignments_2.sam --out1 filtered_1.sam --out2 filtered_2.sam
+polypolish polish draft.fasta filtered_1.sam filtered_2.sam > polished.fasta
+rm *.l2b *.mbw *.sam
+```
+
+
+
 ## Using paired-end short reads
 
 Most short-read sets are paired-end, so this will be the most common way to run Polypolish.
@@ -19,16 +32,23 @@ In these commands, I will assume your files are named like this:
 * `reads_1.fastq.gz`: short reads (first in pair)
 * `reads_2.fastq.gz`: short reads (second in pair)
 
-The first step is to align the reads to your draft genome with BWA:
+The first step is to align the reads to your draft genome with BWA-MEM:
 ```bash
 bwa index draft.fasta
 bwa mem -t 16 -a draft.fasta reads_1.fastq.gz > alignments_1.sam
 bwa mem -t 16 -a draft.fasta reads_2.fastq.gz > alignments_2.sam
 ```
 
+Alternatively, you can use minibwa:
+```bash
+minibwa index draft.fasta
+minibwa map -t 16 -N 1000 --outn=1000 draft.fasta reads_1.fastq.gz > alignments_1.sam
+minibwa map -t 16 -N 1000 --outn=1000 draft.fasta reads_2.fastq.gz > alignments_2.sam
+```
+
 Important things to note here:
-* The `-a` option is key! This makes BWA align each read to _all_ possible locations, not just the best location. Polypolish needs this to polish repeat sequences.
-* You have to align the two read files separately. I.e. don't align both read files with a single `bwa mem` command. This is because BWA's `-a` option doesn't work with paired-end alignment.
+* It's important to align each read to _all_ possible locations, not just the best location. Polypolish needs this to polish repeat sequences. This is done with `-a` in the BWA-MEM command and `-N 1000 --outn=1000` in the minibwa command.
+* You have to align the two read files separately. I.e. don't align both read files with a single command.
 * I used `-t 16` in these commands to align using 16 threads. Adjust this value as is appropriate for your system. This will only affect the speed performance (the alignments themselves are unaffected by thread count).
 
 You can then filter the alignments using [[Polypolish's insert size filter|Insert-size-filter]]. This step is optional but recommended:
@@ -41,9 +61,10 @@ Then give the draft genome and the alignments to Polypolish. It will output info
 polypolish polish draft.fasta filtered_1.sam filtered_2.sam > polished.fasta
 ```
 
-Finally, you can clean up the index files (made by `bwa index`) and alignments to save disk space:
+Finally, you can clean up the index files and alignments to save disk space:
 ```bash
-rm *.amb *.ann *.bwt *.pac *.sa *.sam
+rm *.amb *.ann *.bwt *.pac *.sa *.sam  # if using BWA-MEM
+rm *.l2b *.mbw *.sam                   # if using minibwa
 ```
 
 
