@@ -77,10 +77,10 @@ The status can be:
 Here is what this file looks like for our toy example:
 ```
 name   pos  base  depth  invalid  valid  pileup        status     new_base
-draft  0    G     1.0    0        5      Gx1           low_depth  G
-draft  1    A     2.0    0        5      Ax2           low_depth  A
-draft  2    C     2.0    0        5      Cx2           low_depth  C
-draft  3    T     2.0    0        5      Tx2           low_depth  T
+draft  0    G     1.0    1        5      Gx1           low_depth  G
+draft  1    A     2.0    1        5      Ax2           low_depth  A
+draft  2    C     2.0    1        5      Cx2           low_depth  C
+draft  3    T     2.0    1        5      Tx2           low_depth  T
 draft  4    G     3.0    1        5      Gx3           low_depth  G
 draft  5    T     4.0    1        5      Tx4           low_depth  T
 draft  6    T     4.0    1        5      Tx4           low_depth  T
@@ -175,6 +175,6 @@ draft  94   G     5.0    1        5      Gx5           kept       G
 draft  95   C     4.0    1        5      Cx4           low_depth  C
 draft  96   T     4.0    1        5      Tx4           low_depth  T
 draft  97   G     4.0    1        5      Gx4           low_depth  G
-draft  98   C     0.0    0        5                    low_depth  C
-draft  99   G     0.0    0        5                    low_depth  G
+draft  98   C     0.0    1        5                    low_depth  C
+draft  99   G     0.0    1        5                    low_depth  G
 ```

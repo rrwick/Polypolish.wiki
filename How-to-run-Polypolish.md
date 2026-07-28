@@ -163,11 +163,11 @@ And run `polypolish polish --help` to see the help for the polish subcommand:
 ```
 polish a long-read assembly using short-read alignments
 
-Usage: polypolish polish [OPTIONS] <ASSEMBLY> [SAM]...
+Usage: polypolish polish [OPTIONS] <ASSEMBLY> <SAM>...
 
 Arguments:
   <ASSEMBLY>  Assembly to polish (one file in FASTA format)
-  [SAM]...    Short read alignments (one or more files in SAM format)
+  <SAM>...    Short read alignments (one or more files in SAM format)
 
 Options:
       --debug <DEBUG>                        Optional file to store per-base information for debugging purposes

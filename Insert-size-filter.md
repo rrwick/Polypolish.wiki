@@ -20,7 +20,7 @@ Based on our expectations of paired-end orientation and insert size, we can assu
 
 The first thing the script does is figure out the insert size distribution for the read set. It does this by looking exclusively at read pairs which have exactly one alignment per read. It will also automatically determine the [read orientation](https://gatk.broadinstitute.org/hc/en-us/articles/360035531792-Paired-end-or-mate-pair) (typically FR for paired-end reads) if it wasn't specified with the `--orientation` option. The script then sets a low threshold and a high threshold using the insert size distribution. These will be the 0.1st and 99.9th percentiles by default but can be adjusted with the `--low` and `--high` options. These thresholds now define what a 'good' insert size looks like: larger than the low threshold and smaller than the high threshold.
 
-The filter automatically recognises three read-name styles: identical names in both files, `/1` and `/2` suffixes, or `.1` and `.2` suffixes. It will quit with an error if the files use mixed or incompatible styles.
+The filter automatically recognises three read-name styles: identical names in both files, `/1` and `/2` suffixes, or `.1` and `.2` suffixes. It will quit with an error if no reads pair up, or print a warning if fewer than half of the reads in either file have a matching pair.
 
 The script then assesses each alignment using this logic:
 * If there are no pair alignments, it passes. I.e. if the script can't use read pairs to assess the alignment, it is kept.
