@@ -18,18 +18,18 @@ Based on our expectations of paired-end orientation and insert size, we can assu
 
 ## How it works
 
-The first thing the script does is figure out the insert size distribution for the read set. It does this by looking exclusively at read pairs which have exactly one alignment per read. It will also automatically determine the [read orientation](https://gatk.broadinstitute.org/hc/en-us/articles/360035531792-Paired-end-or-mate-pair) (typically FR for paired-end reads) if it wasn't specified with the `--orientation` option. The script then sets a low threshold and a high threshold using the insert size distribution. These will be the 0.1st and 99.9th percentiles by default but can be adjusted with the `--low` and `--high` options. These thresholds now define what a 'good' insert size looks like: larger than the low threshold and smaller than the high threshold.
+The first thing `polypolish filter` does is figure out the insert size distribution for the read set. It does this by looking exclusively at read pairs which have exactly one alignment per read. It will also automatically determine the [read orientation](https://gatk.broadinstitute.org/hc/en-us/articles/360035531792-Paired-end-or-mate-pair) (typically FR for paired-end reads) if it wasn't specified with the `--orientation` option. `polypolish filter` then sets a low threshold and a high threshold using the insert size distribution. These will be the 0.1st and 99.9th percentiles by default but can be adjusted with the `--low` and `--high` options. These thresholds now define what a 'good' insert size looks like: greater than or equal to the low threshold and less than or equal to the high threshold.
 
 The filter automatically recognises three read-name styles: identical names in both files, `/1` and `/2` suffixes, or `.1` and `.2` suffixes. It will quit with an error if no reads pair up, or print a warning if fewer than half of the reads in either file have a matching pair.
 
-The script then assesses each alignment using this logic:
-* If there are no pair alignments, it passes. I.e. if the script can't use read pairs to assess the alignment, it is kept.
-* If there is exactly one alignment for this read, it passes. I.e. the script is not going to throw out the only alignment for a read.
+`polypolish filter` then assesses each alignment using this logic:
+* If there are no pair alignments, it passes. I.e. if `polypolish filter` can't use read pairs to assess the alignment, it is kept.
+* If there is exactly one alignment for this read, it passes. I.e. `polypolish filter` is not going to throw out the only alignment for a read.
 * If there are multiple alignments for this read and at least one pair alignment, then the alignment passes if and only if it fits (good insert size and correct orientation) with any of the pair alignments.
 
 Alignments that pass the filter are written unchanged to the output SAM file. Alignments that fail the filter are written with a `ZP:Z:fail` [tag](https://samtools.github.io/hts-specs/SAMtags.pdf). Polypolish will then know to ignore these alignments in its algorithm. Incidentally, you can use this tag yourself if you want to write other alignment filters to run before Polypolish.
 
-You might wonder why the script doesn't simply exclude failed alignments from the output file. This is because SAM files from BWA only contain sequence for one alignment per read (the rest use `*` to save space), so excluding alignments could lead to reads without sequence in the output SAM file, which would cause Polypolish to crash.
+You might wonder why `polypolish filter` doesn't simply exclude failed alignments from the output file. This is because SAM files from BWA only contain sequence for one alignment per read (the rest use `*` to save space), so excluding alignments could lead to reads without sequence in the output SAM file, which would cause Polypolish to crash.
 
 
 ## Benefit
@@ -45,4 +45,4 @@ The difference is small but positive: for every assembly, Polypolish v0.5.0 prod
 
 ## Mate-pair read sets
 
-I haven't yet tried this script with [mate-pair](https://sapac.illumina.com/science/technology/next-generation-sequencing/mate-pair-sequencing.html) read sets, because these are uncommon for bacterial genomes. However, insert-size filtering should work especially well with mate-pair reads. A large insert size increases the chance that at least one read in each pair has a unique alignment (i.e. decreases the chance that both reads in a pair fall in a repeat). Since mate-pair libraries can have multi-kilobase insert sizes, they should provide a lot of alignment-culling power to `polypolish filter`.
+I haven't yet tried `polypolish filter` with [mate-pair](https://sapac.illumina.com/science/technology/next-generation-sequencing/mate-pair-sequencing.html) read sets, because these are uncommon for bacterial genomes. However, insert-size filtering should work especially well with mate-pair reads. A large insert size increases the chance that at least one read in each pair has a unique alignment (i.e. decreases the chance that both reads in a pair fall in a repeat). Since mate-pair libraries can have multi-kilobase insert sizes, they should provide a lot of alignment-culling power to `polypolish filter`.

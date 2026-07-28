@@ -45,7 +45,7 @@ Some things to note:
 
 Polypolish will assess these conditions for each position in the pileup:
 1. All sequences are either valid (greater than or equal to the valid threshold depth) or invalid (less than the invalid threshold depth). I.e. none of the sequences fall in between those two thresholds which would indicate ambiguous validity.
-1. There is one and only one valid sequence. A valid sequence is defined as as sequence in the pileup which occurs more times than the valid threshold depth (controlled by `--min_depth` and `--fraction_valid`).
+1. There is one and only one valid sequence. A valid sequence is defined as a sequence in the pileup which occurs equal to more times than the valid threshold depth (controlled by `--min_depth` and `--fraction_valid`).
 3. The read depth is sufficiently high (controlled by `--min_depth`).
 4. The one valid sequence differs from the assembly base.
 

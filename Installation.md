@@ -17,7 +17,7 @@ There are a number of reasons why the pre-built binaries may not be ideal:
 * you want to modify the source code
 
 If any of these apply to you, then you'll have to build Polypolish from source. [Install Rust](https://www.rust-lang.org/tools/install) if you don't already have it. Then clone and build Polypolish like this:
-```
+```bash
 git clone https://github.com/rrwick/Polypolish.git
 cd Polypolish
 cargo build --release
@@ -27,6 +27,16 @@ You'll find the freshly built executable in `target/release/polypolish`, which y
 
 
 
-## Other installation methods
+## Installing with conda
 
-Polypolish is also on [Bioconda](https://bioconda.github.io/recipes/polypolish/README.html) and [Docker Hub](https://hub.docker.com/r/maximebranger/polypolish). However, these were set up by other developers and I haven't used them, so I can't personally vouch for those methods.
+Polypolish is also on [Bioconda](https://bioconda.github.io/recipes/polypolish/README.html).
+
+To install polypolish in your currently active environment:
+```bash
+conda install -c bioconda polypolish
+```
+
+To create a new conda environment for Polypolish:
+```bash
+conda create -c bioconda -n polypolish polypolish  
+```

@@ -47,7 +47,7 @@ minibwa map -t 16 -N 1000 --outn=1000 draft.fasta reads_2.fastq.gz > alignments_
 ```
 
 Important things to note here:
-* It's important to align each read to _all_ possible locations, not just the best location. Polypolish needs this to polish repeat sequences. This is done with `-a` in the BWA-MEM command and `-N 1000 --outn=1000` in the minibwa command.
+* It's important to align each read to _all_ possible locations, not just the best location. Polypolish needs this to polish repeat sequences. This is done with `-a` in the BWA-MEM command and `-N 1000 --outn=1000` in the minibwa command (1000 locations is not literally _all_ locations but good enough for a bacterial genome).
 * You have to align the two read files separately. I.e. don't align both read files with a single command.
 * I used `-t 16` in these commands to align using 16 threads. Adjust this value as is appropriate for your system. This will only affect the speed performance (the alignments themselves are unaffected by thread count).
 
@@ -149,9 +149,9 @@ Usage: polypolish filter [OPTIONS] --in1 <IN1> --in2 <IN2> --out1 <OUT1> --out2 
 
 Options:
       --in1 <IN1>                  Input SAM file - first read in pairs
-      --in2 <IN2>                  Input SAM file - first second in pairs
+      --in2 <IN2>                  Input SAM file - second read in pairs
       --out1 <OUT1>                Output SAM file - first read in pairs
-      --out2 <OUT2>                Output SAM file - first second in pairs
+      --out2 <OUT2>                Output SAM file - second read in pairs
       --orientation <ORIENTATION>  Expected pair orientation [default: auto]
       --low <LOW>                  Low percentile threshold [default: 0.1]
       --high <HIGH>                High percentile threshold [default: 99.9]

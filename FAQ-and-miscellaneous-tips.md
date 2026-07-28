@@ -25,9 +25,7 @@ Polypolish is quick and efficient, at least on the bacterial genomes I've tested
 * A small and simple bacterial genome should take less than a minute to polish and use less than a gigabyte of RAM.
 * A big or complex (i.e. repeat rich) bacterial genome can take a few minutes to polish and use a few gigabytes of RAM.
 
-Polypolish itself is single-threaded, but BWA-MEM parallelises well, so use as many threads as you have available when preparing the alignments for Polypolish.
-
-I haven't tested Polypolish on eukaryote genomes, so I'm unsure of its performance in that context (see [this question](#does-polypolish-work-on-eukaryote-genomes)).
+Polypolish itself is single-threaded, but aligners parallelise well, so use as many threads as you have available when preparing the alignments for Polypolish.
 
 
 
@@ -35,7 +33,7 @@ I haven't tested Polypolish on eukaryote genomes, so I'm unsure of its performan
 
 ## Adjusting Polypolish options
 
-Polypolish is designed to be conservative in its error correction, i.e. it only corrects errors when there is strong evidence to do so. This means it is more likely to suffer from false negatives (failing to correct an error) than false positions (introducing an error).
+Polypolish is designed to be conservative in its error correction, i.e. it only corrects errors when there is strong evidence to do so. This means it is more likely to suffer from false negatives (failing to correct an error) than false positives (introducing an error).
 
 Polypolish's default options are:
 ```
